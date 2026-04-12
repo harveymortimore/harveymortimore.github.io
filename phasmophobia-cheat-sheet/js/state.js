@@ -3,46 +3,46 @@
  */
 
 class PubSubStore {
-  constructor(initialState) {
-    this._state = initialState;
-    this.listeners = {};
-  }
-
-  subscribe(event, callback) {
-    if (!this.listeners[event]) {
-      this.listeners[event] = [];
+    constructor(initialState) {
+        this._state = initialState;
+        this.listeners = {};
     }
-    this.listeners[event].push(callback);
-  }
 
-  publish(event, data = {}) {
-    if (!this.listeners[event]) return;
-    for (const callback of this.listeners[event]) {
-      callback(data);
+    subscribe(event, callback) {
+        if (!this.listeners[event]) {
+            this.listeners[event] = [];
+        }
+        this.listeners[event].push(callback);
     }
-  }
 
-  getState() {
-    return this._state;
-  }
-
-  setState(newState, eventToPublish) {
-    this._state = { ...this._state, ...newState };
-    if (eventToPublish) {
-      this.publish(eventToPublish, this._state);
+    publish(event, data = {}) {
+        if (!this.listeners[event]) return;
+        for (const callback of this.listeners[event]) {
+            callback(data);
+        }
     }
-  }
+
+    getState() {
+        return this._state;
+    }
+
+    setState(newState, eventToPublish) {
+        this._state = { ...this._state, ...newState };
+        if (eventToPublish) {
+            this.publish(eventToPublish, this._state);
+        }
+    }
 }
 
 // 1. Initialize State
 const appStore = new PubSubStore({
-  evidenceData: [],
-  ghostsData: [],
-  activeEvidence: {},
-  manualRuledOut: {},
-  currentLibraryGhost: null,
-  currentTerminalGhost: null,
-  collapsedGroups: {}
+    evidenceData: [],
+    ghostsData: [],
+    activeEvidence: {},
+    manualRuledOut: {},
+    currentLibraryGhost: null,
+    currentTerminalGhost: null,
+    collapsedGroups: {}
 });
 
 /**
@@ -102,13 +102,13 @@ const getEvaluatedGhosts = () => {
         for (const ruled of ruledOut) {
             if (ghost.evidence.includes(ruled)) evImpossible = true;
         }
-        
+
         const isManuallyRuledOut = !!state.manualRuledOut[ghost.name];
-        
+
         let sortTier = 0;
         if (evImpossible) sortTier = 2;
         else if (isManuallyRuledOut) sortTier = 1;
-        
+
         return { ...ghost, isTotalImpossible: sortTier > 0, evImpossible, isManuallyRuledOut, sortTier };
     });
 
@@ -145,7 +145,7 @@ const actions = {
                 'evidence-item.html', 'library-item.html',
                 'library-reader.html', 'giant-evidence-pill.html'
             ];
-            
+
             const templateContainer = document.querySelector('[data-id="app-templates"]');
             if (templateContainer) {
                 await Promise.all(templateFiles.map(async (file) => {
@@ -207,9 +207,9 @@ const actions = {
                 activeEvidence[e.id] = 0;
             }
         }
-        appStore.setState({ 
-            activeEvidence, 
-            manualRuledOut: {}, 
+        appStore.setState({
+            activeEvidence,
+            manualRuledOut: {},
             currentLibraryGhost: null,
             currentTerminalGhost: null,
             collapsedGroups: {}
@@ -306,14 +306,16 @@ window.renderGhostDossier = (container, ghostName, options = {}) => {
             const isConfirmed = state.activeEvidence[eId] === 1; // 1 = Circled
             const isRuledOut = state.activeEvidence[eId] === 2; // 2 = Crossed
             const isFake = (ghost.name === 'The Mimic' && eId === 'ghost_orb');
-            
+            const possibleIds = getPossibleEvidenceIds();
+            const isImpossible = !possibleIds.has(eId);
+
             const evClone = tplGiPill.content.cloneNode(true);
             const pillDiv = evClone.querySelector('.giant-evidence-pill');
             const label = evClone.querySelector('[data-hook="label"]');
-            
+
             evClone.querySelector('[data-hook="icon"]').setAttribute('data-lucide', evObj.icon);
             evClone.querySelector('[data-hook="text"]').textContent = isFake ? 'GHOST ORBS' : evObj.name.toUpperCase();
-            
+
             if (isFake) {
                 pillDiv.classList.add('giant-evidence-pill--fake');
                 if (label) {
@@ -324,6 +326,12 @@ window.renderGhostDossier = (container, ghostName, options = {}) => {
                 pillDiv.classList.add('giant-evidence-pill--collected');
                 if (label) {
                     label.textContent = 'EVIDENCE SECURED';
+                    label.classList.add('is-visible');
+                }
+            } else if (isImpossible && options.highlightCollected) {
+                pillDiv.classList.add('giant-evidence-pill--impossible');
+                if (label) {
+                    label.textContent = 'EVIDENCE IMPOSSIBLE';
                     label.classList.add('is-visible');
                 }
             } else if (isRuledOut && options.highlightCollected) {
@@ -343,9 +351,42 @@ window.renderGhostDossier = (container, ghostName, options = {}) => {
     if (window.lucide) lucide.createIcons();
 };
 
+const getPossibleEvidenceIds = () => {
+    const state = appStore.getState();
+    const ghosts = state.ghostsData;
+
+    // We ONLY consider candidates based on Positive (1) evidence 
+    // and manual ghost-card rule-outs. 
+    // We EXPLICITLY ignore manual evidence rule-outs (2) for the purpose 
+    // of deciding which BUTTONS to lock-red.
+    const required = Object.keys(state.activeEvidence).filter(k => state.activeEvidence[k] === 1);
+
+    const possibleGhosts = ghosts.filter(ghost => {
+        // 1) Must have all required evidence
+        for (const req of required) {
+            if (!ghost.evidence.includes(req)) return false;
+        }
+        // 2) Must not be manually ruled out via Ghost Card
+        if (state.manualRuledOut[ghost.name]) return false;
+
+        return true;
+    });
+
+    const possibleEvidence = new Set();
+    for (const ghost of possibleGhosts) {
+        if (ghost.evidence) {
+            for (const evId of ghost.evidence) {
+                possibleEvidence.add(evId);
+            }
+        }
+    }
+    return possibleEvidence;
+};
+
 // Handle Global Exports
 window.appStore = appStore;
 window.actions = actions;
 window.getEvaluatedGhosts = getEvaluatedGhosts;
 window.getAlphabeticalGhosts = getAlphabeticalGhosts;
+window.getPossibleEvidenceIds = getPossibleEvidenceIds;
 window.getTemplate = getTemplate;

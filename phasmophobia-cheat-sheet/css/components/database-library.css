@@ -647,22 +647,56 @@
 }
 
 .giant-evidence-pill--excluded {
-  background: rgba(244, 63, 94, 0.12); /* Increased for Forensic */
-  border-color: rgba(244, 63, 94, 0.5);
-  box-shadow: inset 0 0 15px rgba(244, 63, 94, 0.05),
-              0 0 8px rgba(244, 63, 94, 0.1);
+  background: rgba(255, 140, 0, 0.1); /* Industrial Orange tint */
+  border-color: rgba(255, 140, 0, 0.4);
+  box-shadow: inset 0 0 15px rgba(255, 140, 0, 0.03);
 }
 
 .giant-evidence-pill--excluded .giant-evidence-pill__icon,
 .giant-evidence-pill--excluded .giant-evidence-pill__text {
-  color: #f43f5e;
+  color: #ff8c00;
   opacity: 1;
 }
 
 .giant-evidence-pill--excluded .giant-evidence-pill__label {
-  color: #f43f5e;
+  color: #ff8c00;
   opacity: 1;
   font-weight: bold;
+}
+
+.giant-evidence-pill--impossible {
+  background: rgba(244, 63, 94, 0.08);
+  border-color: rgba(244, 63, 94, 0.4);
+  box-shadow: inset 0 0 15px rgba(244, 63, 94, 0.03);
+}
+
+.giant-evidence-pill--impossible .giant-evidence-pill__icon,
+.giant-evidence-pill--impossible .giant-evidence-pill__text {
+  opacity: 0.4;
+}
+
+.giant-evidence-pill--impossible .giant-evidence-pill__label {
+  color: #f43f5e;
+  opacity: 1;
+  font-weight: 900;
+  text-shadow: 0 0 8px rgba(244, 63, 94, 0.3);
+}
+
+.giant-evidence-pill--impossible .giant-evidence-pill__text {
+  position: relative;
+}
+
+.giant-evidence-pill--impossible .giant-evidence-pill__text::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 2px;
+  background-color: #f43f5e;
+  transform: translateY(-50%);
+  pointer-events: none;
+  box-shadow: 0 0 10px rgba(244, 63, 94, 0.5);
 }
 
 /* Responsive adjustments */

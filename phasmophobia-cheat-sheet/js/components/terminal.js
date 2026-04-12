@@ -9,6 +9,8 @@ const renderEvidence = () => {
     const tpl = getTemplate('tpl-evidence-btn');
     if (!container || !tpl) return;
 
+    const possibleIds = getPossibleEvidenceIds();
+
     container.textContent = '';
 
     for (const item of state.evidenceData) {
@@ -18,8 +20,18 @@ const renderEvidence = () => {
         btn.dataset.evidenceId = item.id;
 
         const stateVal = state.activeEvidence[item.id];
-        if (stateVal === 1) btn.classList.add('evidence-btn--checked');
-        if (stateVal === 2) btn.classList.add('evidence-btn--ruled-out');
+        const isPossible = possibleIds.has(item.id);
+
+        if (!isPossible) {
+            // Forcefully disabled by system - HARD LOCK (LOCKED RED)
+            btn.classList.add('evidence-btn--impossible');
+        } else if (stateVal === 1) {
+            // User confirmed (GREEN CIRCLE)
+            btn.classList.add('evidence-btn--checked');
+        } else if (stateVal === 2) {
+            // Manually ruled out by user - (INTERACTIVE GRAY)
+            btn.classList.add('evidence-btn--ruled-out');
+        }
 
         const icon = clone.querySelector('[data-hook="icon"]');
         if (item.icon) icon.setAttribute('data-lucide', item.icon);
@@ -104,5 +116,5 @@ const renderGhosts = () => {
 // Subscriptions
 appStore.subscribe('DATA_LOADED', () => { renderEvidence(); renderGhosts(); });
 appStore.subscribe('EVIDENCE_UPDATED', () => { renderEvidence(); renderGhosts(); });
-appStore.subscribe('GHOSTS_UPDATED', () => renderGhosts());
+appStore.subscribe('GHOSTS_UPDATED', () => { renderEvidence(); renderGhosts(); });
 appStore.subscribe('INVESTIGATION_RESET', () => { renderEvidence(); renderGhosts(); });

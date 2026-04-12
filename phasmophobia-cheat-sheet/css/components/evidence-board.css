@@ -66,3 +66,35 @@
 .evidence-btn--ruled-out .evidence-btn__text {
   text-decoration: line-through;
 }
+
+.evidence-btn--impossible {
+  color: var(--text-muted);
+  pointer-events: none;
+  cursor: default !important;
+}
+
+.evidence-btn--impossible .evidence-btn__icon,
+.evidence-btn--impossible .evidence-btn__text {
+  opacity: 0.35; /* Dim only the label/icon */
+}
+
+.evidence-btn--impossible .evidence-btn__text {
+  position: relative;
+  display: inline-block;
+  text-decoration: none !important;
+}
+
+.evidence-btn--impossible .evidence-btn__text::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 2px;
+  background-color: #ef4444; /* Vivid System Red */
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 10;
+  opacity: 1 !important; /* Force full intensity on the strike */
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.7);
+}
