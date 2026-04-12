@@ -1,0 +1,19 @@
+<template id="tpl-ghost-card">
+  <button class="ghost-card" data-action="toggle-ghost">
+    <div class="ghost-card__header">
+      <h3 class="ghost-card__title" data-hook="title" title="Click to manually rule out"></h3>
+      <div class="ghost-card__tags" data-hook="tags-container"></div>
+    </div>
+    <div class="ghost-card__content">
+      <div class="ghost-card__desc">
+        <strong>STRENGTHS</strong>
+        <span data-hook="strength"></span>
+      </div>
+      <div class="ghost-card__desc">
+        <strong>WEAKNESSES</strong>
+        <span data-hook="weakness"></span>
+      </div>
+      <div class="ghost-card__evidence" data-hook="evidence-container"></div>
+    </div>
+  </button>
+</template>

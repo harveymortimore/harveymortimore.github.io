@@ -1,0 +1,601 @@
+[
+  {
+    "name": "Banshee",
+    "lore": "A natural hunter that will target a single entity, isolating them and hunting them relentlessly while largely ignoring others.",
+    "strength": "Targets **only one specific player** at a time. Hunts at **50% target's sanity**. Ignores all other players during constant hunts.",
+    "weakness": "Has a **1/3 chance to emit a unique, wailing scream** when actively listening through a Parabolic Microphone.",
+    "tags": [
+      "STALKER",
+      "PARAMIC SCREAM ABILITY",
+      "SINGING PREFERENCE"
+    ],
+    "evidence": [
+      "ghost_orb",
+      "fingerprints",
+      "dots"
+    ],
+    "dangerLevel": "medium",
+    "technical": {
+      "hunt_threshold": "50% (Target's Sanity)",
+      "hunt_speed": "1.7 m/s (Standard)",
+      "behavioral_quirk": "Heavily prefers singing Ghost Events over physical manifestations, which drain 15% sanity instead of 10%.",
+      "evidence_quirk": "D.O.T.S. projection behaves standardly, but the Parabolic Microphone uniquely reveals its scream (1/3 chance)."
+    }
+  },
+  {
+    "name": "Demon",
+    "lore": "One of the worst apparitions you can encounter. Highly aggressive and wildly unpredictable, acting on violence rather than logic.",
+    "strength": "Can hunt at **70% average sanity**. Has a rare distinct ability to **instantly trigger a hunt regardless of any sanity level**.",
+    "weakness": "Smudge Sticks block hunts for **only 60 seconds** (instead of 90). The Crucifix effective range is heavily boosted to **5m**.",
+    "tags": [
+      "EARLY HUNTER",
+      "INSTANT HUNT ABILITY",
+      "CRUCIFIX FEAR"
+    ],
+    "evidence": [
+      "fingerprints",
+      "ghost_writing",
+      "freezing"
+    ],
+    "dangerLevel": "high",
+    "technical": {
+      "hunt_threshold": "70% Average Sanity (100% via ability)",
+      "hunt_speed": "1.7 m/s (Standard)",
+      "behavioral_quirk": "Its hunting cooldowns are 20 seconds instead of the standard 25, making chain-hunting deeply oppressive.",
+      "evidence_quirk": "Crucifix radius intrinsically expanded to massive 5-meter radius against Demons."
+    }
+  },
+  {
+    "name": "Deogen",
+    "lore": "An omnipresent presence that senses the living. It constantly exhales a heavy mist, seeking out its prey no matter where they hide.",
+    "strength": "Always tracking you; it is **completely impossible to hide** from a Deogen. Hunts at **40% sanity**.",
+    "weakness": "Requires immense energy to manifest. Moves **blindingly fast (3 m/s)** when far away, but drops to a **crawl (0.4 m/s) when within 2.5m**.",
+    "tags": [
+      "OMNISCIENT ABILITY",
+      "SLOW UP-CLOSE",
+      "UNIQUE SPIRIT BOX"
+    ],
+    "evidence": [
+      "spirit_box",
+      "ghost_writing",
+      "dots"
+    ],
+    "dangerLevel": "high",
+    "technical": {
+      "hunt_threshold": "40% Average Sanity",
+      "hunt_speed": "3.0 m/s (Distant) \\u2192 0.4 m/s (Within 2.5m)",
+      "behavioral_quirk": "Calculates direct pathfinding perfectly to player regardless of lockers/closets. Loop, DO NOT hide.",
+      "evidence_quirk": "Will emit an extremely distinct, heavy breathing response natively on the Spirit Box if within 1 meter."
+    }
+  },
+  {
+    "name": "Goryo",
+    "lore": "A deeply territorial anomaly that refuses to unveil itself to the naked eye. It only acts when it believes it is unobserved.",
+    "strength": "Highly territorial. Will ONLY show its D.O.T.S. projection **through a video camera lens**, and only if **nobody is currently in the room**.",
+    "weakness": "Extremely tied to its favorite room. It will **never willingly change its favorite room** or roam long distances.",
+    "tags": [
+      "CAMERA ONLY D.O.T.S.",
+      "NEVER ROAMS"
+    ],
+    "evidence": [
+      "emf",
+      "fingerprints",
+      "dots"
+    ],
+    "dangerLevel": "low",
+    "technical": {
+      "hunt_threshold": "50% Average Sanity",
+      "hunt_speed": "1.7 m/s (Standard)",
+      "behavioral_quirk": "Will never change its favorite room barring a Monkey Paw wish or extreme rare mechanics.",
+      "evidence_quirk": "D.O.T.S. is completely forced. It cannot be seen with naked eyes; must be viewed solely through a live Camera feed."
+    }
+  },
+  {
+    "name": "Hantu",
+    "lore": "A thermal glutton that thrives in freezing climates. It despises artificial heat and will act aggressively to maintain its icy domain.",
+    "strength": "Hunt speed **strictly scales with room temperature**. Extraordinarily fast in cold rooms. **Cannot turn on the breaker**.",
+    "weakness": "Noticeably slower in warm rooms. The Hantu will emit **visible freezing breath during hunts** if the breaker is off.",
+    "tags": [
+      "COLD ACCELERATION ABILITY",
+      "BREAKER HATER"
+    ],
+    "evidence": [
+      "fingerprints",
+      "ghost_orb",
+      "freezing"
+    ],
+    "dangerLevel": "medium",
+    "technical": {
+      "hunt_threshold": "50% Average Sanity",
+      "hunt_speed": "1.4 m/s (15+°C) \\u2192 2.7 m/s (0°C)",
+      "behavioral_quirk": "Will physically never turn the fuse box on. Its speed fluctuates dynamically as it transitions between warm and cold rooms.",
+      "evidence_quirk": "Freezing Temperatures are absolutely forced for a Hantu. It will emit cold breath natively if the breaker is off."
+    }
+  },
+  {
+    "name": "Jinn",
+    "lore": "A highly territorial spirit fueled by modern electrical grids. It taps into power systems to violently accelerate its attacks.",
+    "strength": "If the breaker is ON, it gains a **massive speed boost (2.5 m/s)** when chasing a distant player.",
+    "weakness": "Turning the fuse box OFF **completely disables its speed utilities**. The Jinn **cannot turn the breaker off directly**.",
+    "tags": [
+      "POWER RELIANT",
+      "SPEED DROP ABILITY"
+    ],
+    "evidence": [
+      "emf",
+      "fingerprints",
+      "freezing"
+    ],
+    "dangerLevel": "medium",
+    "technical": {
+      "hunt_threshold": "50% Average Sanity",
+      "hunt_speed": "2.5 m/s (Distant + Breaker ON) \\u2192 1.7 m/s (Close Range)",
+      "behavioral_quirk": "Will never independently turn the fuse box off. Natively drains 25% sanity locally within 3m if breaker is active.",
+      "evidence_quirk": "The sanity drain ability automatically triggers an EMF 2 (or 5) reading directly at the fuse box location."
+    }
+  },
+  {
+    "name": "Mare",
+    "lore": "The nightmare entity. Known to induce massive night terrors, the Mare relies completely on total darkness to unleash its true strength.",
+    "strength": "Highly aggressive in shadows. Hunt threshold is **60% in the dark**. Can **instantly turn off a light switch** right after you turn it on.",
+    "weakness": "Cannot turn lights on. If the lights are ON in its current room, its hunt threshold **massively drops to 40%**.",
+    "tags": [
+      "LIGHT SWITCH ABILITY",
+      "DARK HUNTER"
+    ],
+    "evidence": [
+      "spirit_box",
+      "ghost_orb",
+      "ghost_writing"
+    ],
+    "dangerLevel": "high",
+    "technical": {
+      "hunt_threshold": "60% (Dark Room) / 40% (Lit Room)",
+      "hunt_speed": "1.7 m/s (Standard)",
+      "behavioral_quirk": "Will actively roam to unlit rooms. Has an innate ability to instantly toggle a light switch off within milliseconds of you turning it on.",
+      "evidence_quirk": "Never physically turns on lights, computers, or the fuse box under any circumstance."
+    }
+  },
+  {
+    "name": "The Mimic",
+    "lore": "An illusive replication anomaly. It possesses no true personality of its own, instead violently mirroring the exact traits of other paranormal entities.",
+    "strength": "Meticulously **copies the active traits, movement speeds, and hunt thresholds** of any other ghost type, frequently changing who it's mimicking.",
+    "weakness": "Will always present **fake Ghost Orbs** on cameras as an unlisted fourth piece of pseudo-evidence.",
+    "tags": [
+      "COPYCAT ABILITY"
+    ],
+    "evidence": [
+      "spirit_box",
+      "fingerprints",
+      "freezing",
+      "ghost_orb"
+    ],
+    "dangerLevel": "high",
+    "technical": {
+      "hunt_threshold": "Matches currently mimicked ghost",
+      "hunt_speed": "Matches currently mimicked ghost",
+      "behavioral_quirk": "Physically swaps its copied entity every 30-120 seconds. Can copy rare behaviors (Demon instant hunt, Thaye age).",
+      "evidence_quirk": "Presents 'Fake' Ghost Orbs. It is the only entity in the game capable of displaying 4 overlapping pieces of physical evidence."
+    }
+  },
+  {
+    "name": "Moroi",
+    "lore": "A parasitic specter born from a grave. It inflicts devastating curses upon victims who hear it speak, draining their will to survive.",
+    "strength": "**Curses players via Spirit Box/Paramic**, doubling passive sanity drain. Hunt speed gets incredibly fast exactly as **average sanity drops**.",
+    "weakness": "Taking sanity medication **fully cures the curse**. Smudging a chasing Moroi blinds it for **12 full seconds** instead of the normal 6.",
+    "tags": [
+      "CURSE ABILITY",
+      "SANITY SPEED SCALING"
+    ],
+    "evidence": [
+      "spirit_box",
+      "ghost_writing",
+      "freezing"
+    ],
+    "dangerLevel": "high",
+    "technical": {
+      "hunt_threshold": "50% Average Sanity (Faster at low sanity)",
+      "hunt_speed": "1.5 m/s (High Sanity) \\u2192 2.25 m/s (Zero Sanity)",
+      "behavioral_quirk": "Inflicts a passive curse making sanity drain rapidly while inside the house or in light. Smudging during hunts is insanely effective.",
+      "evidence_quirk": "Spirit Box is an absolute forced evidence. Hearing the response triggers the curse natively."
+    }
+  },
+  {
+    "name": "Myling",
+    "lore": "An entity deeply tied to erratic noises. Capable of generating immensely concerning vocalizations, it silences itself perfectly before striking.",
+    "strength": "Footsteps and vocalizations are **exceptionally quiet during a hunt**, only becoming completely audible when it's dangerously close (within 12m).",
+    "weakness": "Extremely noisy when not hunting. Produces paranormal sounds **significantly more often on a Parabolic Microphone**.",
+    "tags": [
+      "SILENT HUNTER",
+      "VOCAL"
+    ],
+    "evidence": [
+      "emf",
+      "fingerprints",
+      "ghost_writing"
+    ],
+    "dangerLevel": "medium",
+    "technical": {
+      "hunt_threshold": "50% Average Sanity",
+      "hunt_speed": "1.7 m/s (Standard)",
+      "behavioral_quirk": "Incredibly chatty and vocal through parabolic microphone outside of hunts. Footsteps during a hunt won't be heard until your flashlight flickers.",
+      "evidence_quirk": "No major evidence interaction overrides."
+    }
+  },
+  {
+    "name": "Obake",
+    "lore": "A master shapeshifter of myth. While moving through locations, it frequently distorts the physical reality of the evidence it leaves behind.",
+    "strength": "Has a harsh **25% chance to hide its fingerprints**. Can **completely shapeshift into a different ghost model** momentarily during a single hunt.",
+    "weakness": "Has a rare chance to leave a highly distinct, **unique six-fingered handprint** or two-finger light switch print.",
+    "tags": [
+      "SHAPESHIFT ABILITY",
+      "SIX FINGER PRINTS"
+    ],
+    "evidence": [
+      "emf",
+      "fingerprints",
+      "ghost_orb"
+    ],
+    "dangerLevel": "medium",
+    "technical": {
+      "hunt_threshold": "50% Average Sanity",
+      "hunt_speed": "1.7 m/s (Standard)",
+      "behavioral_quirk": "During each hunt blink, there is a 6.66% chance it briefly adopts a completely different ghost model visually.",
+      "evidence_quirk": "Ultraviolet / Fingerprints are inherently forced. Can passively half the duration of its own fingerprints remaining."
+    }
+  },
+  {
+    "name": "Oni",
+    "lore": "A massively active and hostile demon. It thrives off creating profound terror and establishing its physical dominance aggressively in real space.",
+    "strength": "Highly active. Ghost events heavily prioritize physical manifestations and **drain 20% sanity** (instead of normal 10%). **Cannot perform the 'airball' event.**",
+    "weakness": "**Blinks much less frequently while hunting**, keeping it fully visible for longer windows, making it immensely easy to photograph.",
+    "tags": [
+      "HIGHLY ACTIVE",
+      "VISIBLE HUNTER",
+      "NO AIRBALLS"
+    ],
+    "evidence": [
+      "emf",
+      "freezing",
+      "dots"
+    ],
+    "dangerLevel": "medium",
+    "technical": {
+      "hunt_threshold": "50% Average Sanity",
+      "hunt_speed": "1.7 m/s (Standard)",
+      "behavioral_quirk": "Hyper-aggressive activity scale. Actively hunts more frequently if the location is highly occupied by multiple players.",
+      "evidence_quirk": "Fundamentally impossible for an Oni to perform the misty 'Airball' (Hiss) ghost event. It overwhelmingly prefers solid form events."
+    }
+  },
+  {
+    "name": "Onryo",
+    "lore": "A resentful spirit intrinsically linked to open flames. Burning fire keeps it somewhat at bay, but extinguishing its flames triggers its wraith.",
+    "strength": "Hunt threshold is naturally 60%. Blowing out a burning flame acts as an **immediate trigger for a hunt, completely regardless of sanity**.",
+    "weakness": "Lit candles/firelights act identically as a **Crucifix with enhanced range**. It will **blow out a flame instead of hunting** if one is nearby.",
+    "tags": [
+      "FIRE FEAR",
+      "FLAME TRIGGER ABILITY"
+    ],
+    "evidence": [
+      "spirit_box",
+      "ghost_orb",
+      "freezing"
+    ],
+    "dangerLevel": "high",
+    "technical": {
+      "hunt_threshold": "60% Average Sanity (100% via Flame Blowout)",
+      "hunt_speed": "1.7 m/s (Standard)",
+      "behavioral_quirk": "Prioritizes blowing out candles over interacting with objects. Blowing out a 3rd consecutive candle guarantees an immediate hunt attempt.",
+      "evidence_quirk": "A Lit Candle overrides a standard Crucifix in its radius completely up to a 4m range."
+    }
+  },
+  {
+    "name": "Phantom",
+    "lore": "An apparition that deeply corrupts the soul. The heavy psychological weight of simply looking at it rapidly destroys a person's sanity.",
+    "strength": "Looking directly at a manifested Phantom causes **severe sanity drain**. **Blinks out of existence for significantly longer periods** during a hunt.",
+    "weakness": "Taking a successful photo of a manifested Phantom during an event causes it to **immediately disappear**, though the event audio can continue.",
+    "tags": [
+      "HIGH SANITY DRAIN",
+      "DISAPPEAR ABILITY",
+      "INVISIBLE HUNTER"
+    ],
+    "evidence": [
+      "spirit_box",
+      "fingerprints",
+      "dots"
+    ],
+    "dangerLevel": "high",
+    "technical": {
+      "hunt_threshold": "50% Average Sanity",
+      "hunt_speed": "1.7 m/s (Standard)",
+      "behavioral_quirk": "Often navigates blindly to a random player to initiate an interaction, increasing roaming range dynamically.",
+      "evidence_quirk": "Taking a photo of a Phantom will result in a perfectly valid Ghost Photo, but the Ghost will NOT physically appear in the picture."
+    }
+  },
+  {
+    "name": "Poltergeist",
+    "lore": "Known colloquially as the 'noisy ghost'. A pure kinetic anomaly, the Poltergeist relies on environmental chaos to establish fear.",
+    "strength": "Capable of forcefully **throwing a massive pile of multiple objects at once**, which **drains 2% sanity per dropped item**.",
+    "weakness": "Requires loose objects to be a threat. With nothing to throw in an empty room, a Poltergeist is **largely ineffective**.",
+    "tags": [
+      "MULTI-THROW ABILITY",
+      "KINETIC"
+    ],
+    "evidence": [
+      "spirit_box",
+      "fingerprints",
+      "ghost_writing"
+    ],
+    "dangerLevel": "medium",
+    "technical": {
+      "hunt_threshold": "50% Average Sanity",
+      "hunt_speed": "1.7 m/s (Standard)",
+      "behavioral_quirk": "Throws items aggressively faster and significantly further than any other entity. Capable of 'Explosion' multi-throws natively.",
+      "evidence_quirk": "No major evidence interaction overrides."
+    }
+  },
+  {
+    "name": "Raiju",
+    "lore": "An entity that syphons energy from nearby electronics. The more equipment you bring in to find it, the more dangerous it becomes.",
+    "strength": "While near active electronic equipment, its hunt threshold bumps to **65%** and its **hunt speed increases massively**.",
+    "weakness": "Disrupts the signals of player flashlights and electronic equipment from **15m away** when hunting, giving it away from great distances.",
+    "tags": [
+      "ELECTRONIC FEED ABILITY",
+      "WIDE DISRUPTION"
+    ],
+    "evidence": [
+      "emf",
+      "ghost_orb",
+      "dots"
+    ],
+    "dangerLevel": "high",
+    "technical": {
+      "hunt_threshold": "65% (Near Tech) / 50% (Standard)",
+      "hunt_speed": "2.5 m/s (Near Tech) \\u2192 1.7 m/s (Standard)",
+      "behavioral_quirk": "Uses active equipment precisely on the floor as speed-zones. Dropping active flashlights literally gives it speedways.",
+      "evidence_quirk": "EMF/Radio/Flashlight flickering during a hunt triggers heavily at 15 meters exactly, unlike the standard 10 meter distance."
+    }
+  },
+  {
+    "name": "Revenant",
+    "lore": "A slow, creeping terror that explodes into blinding speed the moment it spots its target. Completely lethal in open corridors.",
+    "strength": "Travels at **incredible speeds (3.0 m/s)** the exact moment it gains line of sight or senses player electronics.",
+    "weakness": "If line of sight is broken, its speed gradually **plummets to a crawl (1.0 m/s)** as it slowly roams to your last known location.",
+    "tags": [
+      "LINE OF SIGHT ACCELERATION"
+    ],
+    "evidence": [
+      "ghost_orb",
+      "ghost_writing",
+      "freezing"
+    ],
+    "dangerLevel": "high",
+    "technical": {
+      "hunt_threshold": "50% Average Sanity",
+      "hunt_speed": "3.0 m/s (Sensed) \\u2192 1.0 m/s (Blind Roam)",
+      "behavioral_quirk": "Accelerates instantly upon detecting actively talking players, powered-on handheld tech, or pure line-of-sight.",
+      "evidence_quirk": "Ghost Writing or Freezing Temperatures provide standard tells but cannot be explicitly forced."
+    }
+  },
+  {
+    "name": "Shade",
+    "lore": "The ultimate coward. It hides deeply from multiple investigators and will only usually attack when players are completely isolated.",
+    "strength": "Notoriously shy. Activity levels are **consistently low**, making it difficult to generate interactions or gather evidence quickly.",
+    "weakness": "Hunt threshold is a passive 35%. Will **absolutely never initiate a hunt or produce a ghost event if a player is in the same room**.",
+    "tags": [
+      "SHY",
+      "LATE HUNTER",
+      "SHADOW EVENTS"
+    ],
+    "evidence": [
+      "emf",
+      "ghost_writing",
+      "freezing"
+    ],
+    "dangerLevel": "low",
+    "technical": {
+      "hunt_threshold": "35% Average Sanity",
+      "hunt_speed": "1.7 m/s (Standard)",
+      "behavioral_quirk": "Ghost events frequently bias towards the hiss 'Airball' or shadow models rather than full-opacity manifestations. Incredibly inactive.",
+      "evidence_quirk": "Refuses to output evidence or EMF 5 spikes reliably while players occupy its room."
+    }
+  },
+  {
+    "name": "Spirit",
+    "lore": "The most common and ordinary ghost type. Despite having no unique mechanical powers, neglecting it is mathematically fatal.",
+    "strength": "A standard entity with **no remarkable inherent strengths** or unique mechanics during hunts.",
+    "weakness": "Highly susceptible to incense. Using Smudge Sticks prevents the Spirit from initiating a hunt for a full **180 seconds instead of the normal 90**.",
+    "tags": [
+      "LONG SMUDGE IMMUNITY"
+    ],
+    "evidence": [
+      "emf",
+      "spirit_box",
+      "ghost_writing"
+    ],
+    "dangerLevel": "low",
+    "technical": {
+      "hunt_threshold": "50% Average Sanity",
+      "hunt_speed": "1.7 m/s (Standard)",
+      "behavioral_quirk": "Often requires active timer tracking of an Incense smudge to correctly rule out from other ghosts.",
+      "evidence_quirk": "No major evidence interaction overrides."
+    }
+  },
+  {
+    "name": "Thaye",
+    "lore": "A ghostly manifestation of hyper-aging. Entering a location at its absolute peak form, its power dwindles the longer it is observed.",
+    "strength": "Enters the location at peak power. Starts extremely active, fast, and aggressive with an incredible **75% hunt threshold**.",
+    "weakness": "The Thaye physically gracefully **'ages' over time** when players exist in its room, heavily reducing its speed, activity, and threshold **down to 15%**.",
+    "tags": [
+      "EARLY AGGRESSION",
+      "AGING ABILITY"
+    ],
+    "evidence": [
+      "ghost_orb",
+      "ghost_writing",
+      "dots"
+    ],
+    "dangerLevel": "high",
+    "technical": {
+      "hunt_threshold": "75% (0 Age) \\u2192 15% (10 Age)",
+      "hunt_speed": "2.75 m/s (0 Age) \\u2192 1.0 m/s (10 Age)",
+      "behavioral_quirk": "Will automatically 'age' every 1-2 minutes if a player exists in the identical room. Does NOT naturally accelerate line-of-sight during hunts.",
+      "evidence_quirk": "Asking the investigative Ouija Board 'How old are you?' dynamically changes as the mission progresses."
+    }
+  },
+  {
+    "name": "The Twins",
+    "lore": "A dual-entity bound by death. Only one twin exists directly, while the other projects its wrath remotely, executing coordinated attacks.",
+    "strength": "Two distinct entities. Main twin stays in the room, Decoy twin roams far. **Either can start a hunt** from their respective locations.",
+    "weakness": "If the main twin hunts, it moves strictly **10% slower** permanently. If the roaming decoy hunts, it moves **10% faster** permanently.",
+    "tags": [
+      "DUAL ENTITY",
+      "ALT SPEED"
+    ],
+    "evidence": [
+      "emf",
+      "spirit_box",
+      "freezing"
+    ],
+    "dangerLevel": "high",
+    "technical": {
+      "hunt_threshold": "50% Average Sanity",
+      "hunt_speed": "1.5 m/s (Main Room) / 1.9 m/s (Decoy Room)",
+      "behavioral_quirk": "Often performs simultaneous paranormal interactions (twinteractions) in completely separate areas of the house concurrently.",
+      "evidence_quirk": "All physical evidence (Freezing, Spirit Box) is heavily tied strictly to the Main Twin's natural body rather than the decoy."
+    }
+  },
+  {
+    "name": "Wraith",
+    "lore": "A hovering terror intrinsically detached from the ground. Its lack of footfalls allows it to slip through defenses undetected.",
+    "strength": "Possesses a roaming ability that allows it to **randomly teleport within 3 meters of a random player**. **Never steps in salt**.",
+    "weakness": "Since it ignores salt, it **cannot leave UV footprints** under any circumstances.",
+    "tags": [
+      "TELEPORT ABILITY",
+      "NO FOOTPRINTS",
+      "SALT IMMUNE"
+    ],
+    "evidence": [
+      "emf",
+      "spirit_box",
+      "dots"
+    ],
+    "dangerLevel": "medium",
+    "technical": {
+      "hunt_threshold": "50% Average Sanity",
+      "hunt_speed": "1.7 m/s (Standard)",
+      "behavioral_quirk": "Using its teleport ability instantly triggers a Level 2 (or 5) EMF hit purely at the location it materialized.",
+      "evidence_quirk": "Will mathematically never disturb salt piles. It will step straight through them unactivated."
+    }
+  },
+  {
+    "name": "Yokai",
+    "lore": "A hostile spirit enraged by the sound of voices. Attempting to communicate directly makes it extremely irate and prone to early attacks.",
+    "strength": "Talking dynamically angers it. Hearing player voices locally bumps its hunt threshold up to a massive **80%**.",
+    "weakness": "Incredibly deaf during hunts. While chasing, it can only sense electronics or hear active player voices within a short **2.5m radius**.",
+    "tags": [
+      "VOICE TRIGGER",
+      "DEAF HUNTER ABILITY"
+    ],
+    "evidence": [
+      "spirit_box",
+      "ghost_orb",
+      "dots"
+    ],
+    "dangerLevel": "high",
+    "technical": {
+      "hunt_threshold": "80% (Talking) / 50% (Standard)",
+      "hunt_speed": "1.7 m/s (Standard)",
+      "behavioral_quirk": "Will ignore global equipment pings that are outside its intensely small 2.5m hearing sphere.",
+      "evidence_quirk": "Often highly active locally around active Spirit Boxes or player VOIP chat setups."
+    }
+  },
+  {
+    "name": "Yurei",
+    "lore": "A classic vengeful ghost known to exact psychological torment. It aims to reduce its victim's mindset before initiating the final kill.",
+    "strength": "Has a hidden ability to **instantly drop all nearby players sanity by 15%**, generally accompanied by **fully closing a door shut**.",
+    "weakness": "Smudging the Yurei's current room will **fully trap it within that room for 90 seconds**, restricting it from wandering.",
+    "tags": [
+      "SANITY SAPPER",
+      "DOOR SLAM ABILITY"
+    ],
+    "evidence": [
+      "ghost_orb",
+      "freezing",
+      "dots"
+    ],
+    "dangerLevel": "medium",
+    "technical": {
+      "hunt_threshold": "50% Average Sanity",
+      "hunt_speed": "1.7 m/s (Standard)",
+      "behavioral_quirk": "Able to touch an already fully opened physical door and slam it completely shut (triggering heavy 15% sanity drains).",
+      "evidence_quirk": "Often highly visible on D.O.T.S. projectors near exit frames of rooms."
+    }
+  },
+  {
+    "name": "Dayan",
+    "lore": "The Dayan is born from the soul of someone who suffered immense cruelty in life. Now, in death, she is hyper-vigilant of anyone who 'dances' too close.",
+    "strength": "Gains significant hunt speed (**2.25 m/s**) when players walk or move nearby within 10 meters.",
+    "weakness": "Loses power and slows down (**1.2 m/s**) if players stand perfectly still when it is close.",
+    "tags": [
+      "REACTIVE HUNTER",
+      "MOVEMENT SENSITIVE"
+    ],
+    "evidence": [
+      "emf",
+      "ghost_orb",
+      "spirit_box"
+    ],
+    "dangerLevel": "high",
+    "technical": {
+      "hunt_threshold": "65% (Moving) / 45% (Still)",
+      "hunt_speed": "2.25 m/s (Moving) \u2192 1.2 m/s (Still)",
+      "behavioral_quirk": "Speed and hunt threshold fluctuate dynamically based on player movement within radiation range.",
+      "evidence_quirk": "No custom evidence overrides."
+    }
+  },
+  {
+    "name": "Gallu",
+    "lore": "An ancient, vengeful entity that is deeply provoked by modern protective measures. It enters a cycle of rage followed by severe exhaustion.",
+    "strength": "Using Salt, Crucifixes, or Smudge Sticks triggers an **Enraged state**, increasing hunt speed to **1.96 m/s** and threshold to **60%**.",
+    "weakness": "After an Enraged window, it enters a **Weakened state** (Speed: 1.36 m/s, Threshold: 40%) where it is highly vulnerable to equipment.",
+    "tags": [
+      "PROTECTION PROVOKED",
+      "CYCLE STRENGTH"
+    ],
+    "evidence": [
+      "emf",
+      "fingerprints",
+      "spirit_box"
+    ],
+    "dangerLevel": "medium",
+    "technical": {
+      "hunt_threshold": "60% (Enraged) / 50% (Normal) / 40% (Weakened)",
+      "hunt_speed": "1.96 m/s (Enraged) \u2192 1.36 m/s (Weakened)",
+      "behavioral_quirk": "Cycles through Normal \u2192 Enraged \u2192 Weakened states based on environmental interactions.",
+      "evidence_quirk": "Ultraviolet / Fingerprints are guaranteed if the ghost is in a Weakened state."
+    }
+  },
+  {
+    "name": "Obambo",
+    "lore": "A bipolar spirit that cycles between overwhelming aggression and deep lethality. Its behavior is as unpredictable as its speed.",
+    "strength": "Cycles into an **Aggressive state** every 2 minutes, bumping hunt threshold to **65%** and speed to **1.96 m/s**.",
+    "weakness": "While in its **Calm state**, its hunt threshold plummets to **10%** and speed drops to **1.45 m/s**.",
+    "tags": [
+      "STATE CYCLING",
+      "UNPREDICTABLE SPEED"
+    ],
+    "evidence": [
+      "ghost_writing",
+      "fingerprints",
+      "dots"
+    ],
+    "dangerLevel": "high",
+    "technical": {
+      "hunt_threshold": "65% (Aggressive) / 10% (Calm)",
+      "hunt_speed": "1.96 m/s (Aggressive) \u2192 1.45 m/s (Calm)",
+      "behavioral_quirk": "Can switch states mid-hunt, causing sudden speed shifts without line-of-sight acceleration.",
+      "evidence_quirk": "D.O.T.S. is much more likely to manifest during the Aggressive state."
+    }
+  }
+]

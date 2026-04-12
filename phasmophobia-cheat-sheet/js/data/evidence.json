@@ -1,0 +1,9 @@
+[
+  { "id": "emf", "name": "EMF Level 5", "icon": "activity" },
+  { "id": "spirit_box", "name": "Spirit Box", "icon": "radio" },
+  { "id": "fingerprints", "name": "Ultraviolet", "icon": "hand" },
+  { "id": "ghost_orb", "name": "Ghost Orb", "icon": "video" },
+  { "id": "ghost_writing", "name": "Ghost Writing", "icon": "book-open" },
+  { "id": "freezing", "name": "Freezing Temps", "icon": "thermometer-snowflake" },
+  { "id": "dots", "name": "D.O.T.S.", "icon": "scan" }
+]

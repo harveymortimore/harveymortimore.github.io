@@ -1,0 +1,123 @@
+.layout {
+  display: flex;
+  height: calc(100vh - 64px);
+  width: 100vw;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 100px;
+  min-width: 100px;
+  flex-shrink: 0;
+  background-color: var(--bg-card);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 0;
+  z-index: 10;
+}
+
+.sidebar__header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.sidebar__title {
+  color: var(--color-primary);
+  font-family: var(--font-headline);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.sidebar__id {
+  color: var(--text-muted);
+  font-size: 9px;
+  margin-top: 4px;
+}
+
+.sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 8px;
+  flex-grow: 1;
+}
+
+.sidebar__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  padding: 16px 0;
+  gap: 8px;
+  color: var(--text-muted); /* Higher contrast for Forensic */
+  border-left: 3px solid transparent;
+  transition: all 0.2s;
+  width: 100%;
+}
+
+.sidebar__item span {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.sidebar__item svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 1.5;
+}
+
+.sidebar__item:hover {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+.sidebar__item--active {
+  color: var(--color-primary);
+  border-left-color: var(--color-primary);
+  background-color: rgba(var(--color-primary-rgb), 0.08);
+}
+
+.sidebar__footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  width: 100%;
+}
+
+.sidebar__btn {
+  padding: 8px 0;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 700;
+  transition: color 0.2s;
+}
+
+.sidebar__btn:hover {
+  color: var(--color-primary);
+}
+
+.sidebar__btn--icon {
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.sidebar__btn--icon:hover {
+  opacity: 1;
+}
+
+.content {
+  flex-grow: 1;
+  padding: 32px 48px;
+  overflow-y: auto;
+}
+

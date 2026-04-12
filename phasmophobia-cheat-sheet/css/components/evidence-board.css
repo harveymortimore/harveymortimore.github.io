@@ -1,0 +1,68 @@
+[data-id="terminal-evidence"] {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.evidence-panel {
+  position: sticky;
+  top: 0;
+}
+
+.evidence-panel__list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.evidence-btn {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  background-color: transparent;
+  padding: 8px 4px;
+  color: var(--text-main);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.1s;
+  border: none;
+  border-radius: 20px;
+  text-align: left;
+}
+
+.evidence-btn:hover {
+  color: var(--color-primary);
+}
+
+.evidence-btn__inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1.5px solid transparent;
+  padding: 4px 12px;
+  margin: -4px -12px;
+  border-radius: 20px;
+  transition: all 0.2s ease;
+}
+
+.evidence-btn--checked {
+  color: var(--color-primary);
+}
+
+.evidence-btn--checked .evidence-btn__inner {
+  border-color: var(--color-primary);
+}
+
+.evidence-btn--ruled-out {
+  color: var(--text-muted);
+  opacity: 0.4;
+}
+
+.evidence-btn--ruled-out .evidence-btn__text {
+  text-decoration: line-through;
+}

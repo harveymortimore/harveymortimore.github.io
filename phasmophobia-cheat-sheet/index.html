@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PHAS TOOLKIT</title>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components/navbar.css">
+  <link rel="stylesheet" href="css/components/sidebar.css">
+  <link rel="stylesheet" href="css/components/evidence-board.css">
+  <link rel="stylesheet" href="css/components/entity-card.css">
+  <link rel="stylesheet" href="css/components/database-library.css">
+  <link rel="stylesheet" href="css/components/landing.css">
+
+  <!-- App Logic -->
+  <script src="js/state.js" defer></script>
+  <script src="js/components/terminal.js" defer></script>
+  <script src="js/components/library.js" defer></script>
+  <script src="js/components/terminal-ghosts.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+
+<body>
+
+  <!-- ==================== LANDING PAGE OVERLAY ==================== -->
+  <div class="landing" id="landing-overlay">
+    <div class="landing__grain"></div>
+    <div class="landing__glow landing__glow--primary"></div>
+    <div class="landing__glow landing__glow--secondary"></div>
+
+    <!-- Header -->
+    <header class="landing__header">
+      <div class="landing__brand">PHAS TOOLKIT</div>
+      <div class="landing__status">
+        <span class="landing__status-text">SYSTEM STATUS: BOOTING</span>
+        <div class="landing__status-icons">
+          <i data-lucide="activity"></i>
+          <i data-lucide="settings"></i>
+        </div>
+      </div>
+    </header>
+
+    <!-- Side Label -->
+    <div class="landing__side-label">Security Clearance Level 05</div>
+
+    <!-- Main Content -->
+    <main class="landing__content">
+
+      <!-- Spectral Scanner -->
+      <div class="landing__scanner">
+        <div class="landing__scanner-ring landing__scanner-ring--outer"></div>
+        <div class="landing__scanner-ring landing__scanner-ring--mid"></div>
+        <div class="landing__scanner-ring landing__scanner-ring--inner"></div>
+        <div class="landing__scan-line"></div>
+
+        <div class="landing__waveform">
+          <div class="landing__waveform-bar"></div>
+          <div class="landing__waveform-bar"></div>
+          <div class="landing__waveform-bar"></div>
+          <div class="landing__waveform-bar"></div>
+          <div class="landing__waveform-bar"></div>
+          <div class="landing__waveform-bar"></div>
+          <div class="landing__waveform-bar"></div>
+          <div class="landing__waveform-bar"></div>
+          <div class="landing__waveform-bar"></div>
+          <div class="landing__waveform-bar"></div>
+          <div class="landing__waveform-bar"></div>
+          <div class="landing__waveform-bar"></div>
+          <div class="landing__waveform-bar"></div>
+          <div class="landing__waveform-bar"></div>
+          <div class="landing__waveform-bar"></div>
+          <div class="landing__waveform-bar"></div>
+          <div class="landing__waveform-bar"></div>
+          <div class="landing__waveform-bar"></div>
+          <div class="landing__waveform-bar"></div>
+          <div class="landing__waveform-bar"></div>
+        </div>
+
+        <span class="landing__scanner-label landing__scanner-label--phase">PHASE: SPECTRAL_SYNC</span>
+        <span class="landing__scanner-label landing__scanner-label--gain">GAIN: +42.8dB</span>
+      </div>
+
+      <!-- Boot Sequence -->
+      <div class="landing__boot" id="boot-sequence">
+        <div class="landing__boot-line" data-boot-label="LOADING ENTITY DATABASE" data-boot-dot="primary"
+          data-boot-resources="js/data/ghosts.json,js/data/evidence.json"></div>
+        <div class="landing__boot-line" data-boot-label="INITIALIZING TEMPLATE ENGINE" data-boot-dot="secondary"
+          data-boot-resources="templates/ghost-card.html,templates/evidence-btn.html,templates/evidence-item.html,templates/tag-pill.html">
+        </div>
+        <div class="landing__boot-line" data-boot-label="COMPILING INTERFACE MODULES" data-boot-dot="primary"
+          data-boot-resources="templates/library-reader.html,templates/library-item.html,templates/giant-evidence-pill.html">
+        </div>
+        <div class="landing__boot-line" data-boot-label="CALIBRATING SPECTRAL SENSORS" data-boot-dot="muted"
+          data-boot-resources="css/variables.css,css/main.css,css/components/entity-card.css"></div>
+        <div class="landing__boot-line" data-boot-label="SYNCHRONIZING FIELD KIT" data-boot-dot="secondary"
+          data-boot-resources="css/components/navbar.css,css/components/sidebar.css,css/components/evidence-board.css,css/components/database-library.css">
+        </div>
+      </div>
+
+      <!-- Skip button (visible during loading) -->
+      <button class="landing__skip" id="landing-skip-btn">SKIP ▸</button>
+
+      <!-- CTA Button (hidden until boot completes) -->
+      <div class="landing__cta-wrap landing__cta-wrap--hidden" id="landing-cta">
+        <div class="landing__cta-glow"></div>
+        <button class="landing__cta" id="landing-enter-btn">ENTER TERMINAL</button>
+        <div class="landing__cta-bracket landing__cta-bracket--tl"></div>
+        <div class="landing__cta-bracket landing__cta-bracket--br"></div>
+      </div>
+
+      <!-- Protocol Label -->
+      <div class="landing__protocol landing__protocol--hidden" id="landing-protocol">
+        <div class="landing__protocol-line"></div>
+        <span class="landing__protocol-text">PHAS TOOLKIT Protocol</span>
+        <div class="landing__protocol-line"></div>
+      </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="landing__footer">
+      <div class="landing__audio-viz">
+        <div class="landing__audio-bar"></div>
+        <div class="landing__audio-bar"></div>
+        <div class="landing__audio-bar"></div>
+        <div class="landing__audio-bar"></div>
+        <div class="landing__audio-bar"></div>
+        <div class="landing__audio-bar"></div>
+        <span class="landing__audio-label">LIVE AUDIO FLUX</span>
+      </div>
+      <span class="landing__build">BUILD: V4.2.0-STABLE | KERNEL_LOG_OK</span>
+    </footer>
+  </div>
+  <!-- ==================== END LANDING PAGE ==================== -->
+
+  <!-- ==================== APP SHELL (hidden until landing dismissed) ==================== -->
+  <div class="app-shell app-shell--hidden" id="app-shell">
+    <nav class="navbar">
+      <div class="navbar__brand">PHAS TOOLKIT</div>
+      <div class="navbar__menu">
+        <a href="#" class="navbar__link navbar__link--active" data-action="switch-mode" data-mode="terminal">TERMINAL</a>
+        <a href="#" class="navbar__link" data-action="switch-mode" data-mode="database">DATABASE</a>
+        <a href="#" class="navbar__link" data-action="switch-mode" data-mode="dossier">DOSSIER</a>
+      </div>
+      <div class="navbar__controls">
+        <div class="navbar__search">
+          <i data-lucide="search"></i>
+          <input type="text" placeholder="QUERY DATABASE...">
+        </div>
+        <button class="navbar__btn" data-action="toggle-theme" title="Toggle Theme">
+          <i data-lucide="moon" data-hook="theme-icon"></i>
+        </button>
+        <button class="navbar__btn"><i data-lucide="settings"></i></button>
+      </div>
+    </nav>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="sidebar__header">
+          <div class="sidebar__title" data-hook="sidebar-title">FIELD_KIT</div>
+          <div class="sidebar__id">BOO</div>
+        </div>
+
+        <nav class="sidebar__nav" data-hook="sidebar-terminal">
+          <a href="#" class="sidebar__item sidebar__item--active" data-action="switch-view"
+            data-view="terminal-evidence">
+            <i data-lucide="fingerprint"></i>
+            <span>EVIDENCE</span>
+          </a>
+          <a href="#" class="sidebar__item" data-action="switch-view" data-view="terminal-ghosts">
+            <i data-lucide="user-search"></i>
+            <span>GHOSTS</span>
+          </a>
+          <a href="#" class="sidebar__item" data-action="switch-view" data-view="terminal-generic">
+            <i data-lucide="timer"></i>
+            <span>TIMERS</span>
+          </a>
+          <a href="#" class="sidebar__item" data-action="switch-view" data-view="terminal-generic">
+            <i data-lucide="microscope"></i>
+            <span>TECHNICAL</span>
+          </a>
+        </nav>
+
+        <nav class="sidebar__nav d-none" data-hook="sidebar-database">
+          <a href="#" class="sidebar__item sidebar__item--active" data-action="switch-view"
+            data-view="database-library">
+            <i data-lucide="book"></i>
+            <span>LIBRARY</span>
+          </a>
+          <a href="#" class="sidebar__item" data-action="switch-view" data-view="database-generic">
+            <i data-lucide="map"></i>
+            <span>MAPS</span>
+          </a>
+          <a href="#" class="sidebar__item" data-action="switch-view" data-view="database-generic">
+            <i data-lucide="flashlight"></i>
+            <span>EQUIPMENT</span>
+          </a>
+          <a href="#" class="sidebar__item" data-action="switch-view" data-view="database-generic">
+            <i data-lucide="skull"></i>
+            <span>ANOMALIES</span>
+          </a>
+        </nav>
+
+        <nav class="sidebar__nav d-none" data-hook="sidebar-dossier">
+          <a href="#" class="sidebar__item sidebar__item--active" data-action="switch-view" data-view="dossier-history">
+            <i data-lucide="folder-open"></i>
+            <span>HISTORY</span>
+          </a>
+          <a href="#" class="sidebar__item" data-action="switch-view" data-view="dossier-generic">
+            <i data-lucide="bar-chart-2"></i>
+            <span>ANALYTICS</span>
+          </a>
+          <a href="#" class="sidebar__item" data-action="switch-view" data-view="dossier-generic">
+            <i data-lucide="briefcase"></i>
+            <span>LOADOUTS</span>
+          </a>
+        </nav>
+
+        <div class="sidebar__footer">
+          <div class="sidebar__group" data-mode-filter="terminal">
+            <a href="#" class="sidebar__btn" data-action="reset">
+              <i data-lucide="rotate-ccw"></i>
+              <span>RESET</span>
+            </a>
+          </div>
+          <a href="#" class="sidebar__btn sidebar__btn--icon">
+            <i data-lucide="help-circle"></i>
+          </a>
+        </div>
+      </aside>
+
+      <main class="content">
+        <!-- Terminal Views -->
+        <div data-hook="view-content" data-id="terminal-evidence" class="view-panel view-panel--active">
+          <div class="evidence-panel">
+            <header class="panel__header">
+              <h2 class="panel__title">EVIDENCE</h2>
+              <p class="panel__subtitle">REAL-TIME SPECTRAL DATA</p>
+            </header>
+            <div class="evidence-panel__list" data-hook="evidence-list-container"></div>
+          </div>
+
+          <div class="entities-panel">
+            <header class="panel__header panel__header--spread">
+              <div>
+                <h2 class="panel__title">POTENTIAL ENTITIES</h2>
+                <span class="panel__match-count" data-hook="match-count">0 MATCHES FOUND</span>
+              </div>
+            </header>
+            <div class="entities-panel__list" data-hook="ghost-list-container"></div>
+          </div>
+        </div>
+
+        <!-- Terminal Ghosts View -->
+        <div data-hook="view-content" data-id="terminal-ghosts" class="view-panel d-none">
+          <div class="library-layout">
+            <div class="library-layout__sidebar">
+              <div class="library-layout__search">
+                <i data-lucide="search" class="icon-sm"></i>
+                <input type="text" data-action="terminal-ghost-search" placeholder="Filter suspects...">
+              </div>
+              <div class="library-layout__list" data-hook="terminal-entity-list"></div>
+            </div>
+            <div class="library-layout__reader" data-hook="terminal-reader">
+              <div class="library-placeholder">
+                <i data-lucide="file-search" class="library-placeholder__icon"></i>
+                <h2 class="library-placeholder__title">AWAITING DOSSIER SELECTION</h2>
+                <p class="library-placeholder__subtitle">SELECT AN ENTITY FOR THERMAL & BIOMETRIC PROFILING</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- General Terminal (Unused) -->
+        <div data-hook="view-content" data-id="terminal-generic" class="view-panel d-none">
+        </div>
+
+
+        <!-- Database Views -->
+        <div data-hook="view-content" data-id="database-library" class="view-panel d-none">
+          <div class="library-layout">
+            <div class="library-layout__sidebar">
+              <div class="library-layout__search">
+                <i data-lucide="search" class="icon-sm"></i>
+                <input type="text" data-action="library-search" placeholder="Search Entity...">
+              </div>
+              <div class="library-layout__list" data-hook="library-entity-list"></div>
+            </div>
+            <div class="library-layout__reader" data-hook="library-reader">
+              <div class="library-placeholder">
+                <i data-lucide="book-open" class="library-placeholder__icon"></i>
+                <h2 class="library-placeholder__title">AWAITING SELECTION</h2>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div data-hook="view-content" data-id="database-generic" class="view-panel d-none">
+          <h1 class="headline">DATABASE MODULE</h1>
+          <p class="view-panel__placeholder-text">Awaiting network sync...</p>
+        </div>
+
+        <!-- Dossier Views -->
+        <div data-hook="view-content" data-id="dossier-history" class="view-panel d-none">
+          <h1 class="headline">MISSION HISTORY</h1>
+          <p class="view-panel__placeholder-text">No previous operations logged for Agent 882-X.</p>
+        </div>
+        <div data-hook="view-content" data-id="dossier-generic" class="view-panel d-none">
+          <h1 class="headline">PLAYER DOSSIER</h1>
+          <p class="view-panel__placeholder-text">Fetching personal analytics...</p>
+        </div>
+      </main>
+    </div>
+  </div> <!-- end .app-shell -->
+
+  <!-- DOM Templates -->
+  <div data-id="app-templates" style="display: none;"></div>
+
+  <script>
+    lucide.createIcons();
+  </script>
+  <!-- Group Header -->
+  <template id="tpl-library-group-header">
+    <div class="library-group-header" data-hook="group-header">
+      <span class="library-group-header__title" data-hook="title"></span>
+      <span class="library-group-header__count" data-hook="count"></span>
+      <div class="library-group-header__line"></div>
+      <i data-lucide="chevron-down" class="library-group-header__toggle" data-hook="toggle"></i>
+    </div>
+  </template>
+
+</body>
+
+</html>
