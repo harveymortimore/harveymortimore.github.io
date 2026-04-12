@@ -211,6 +211,12 @@ const initLandingPage = () => {
         const status = document.createElement('span');
         status.className = 'landing__boot-status landing__boot-status--loading';
         status.textContent = '[ 0% ]';
+
+        const asset = document.createElement('span');
+        asset.className = 'landing__boot-asset';
+        asset.textContent = 'READY';
+
+        line.appendChild(asset);
         line.appendChild(status);
 
         const progress = document.createElement('div');
@@ -228,6 +234,7 @@ const initLandingPage = () => {
         return new Promise((resolve) => {
             const status = line.querySelector('.landing__boot-status');
             const progress = line.querySelector('.landing__boot-progress');
+            const assetLabel = line.querySelector('.landing__boot-asset');
             const resourceList = (line.dataset.bootResources || '').split(',').filter(Boolean);
             
             // Reduced buffer to 200ms so fast loads finish quickly
@@ -235,9 +242,10 @@ const initLandingPage = () => {
             const startTime = performance.now();
 
             line.classList.add('boot--active');
+            if (assetLabel) assetLabel.textContent = 'SYNC_START';
 
             if (resourceList.length === 0) {
-                markLineDone(line, status, progress);
+                markLineDone(line, status, progress, assetLabel);
                 setTimeout(resolve, 80);
                 return;
             }
@@ -245,10 +253,14 @@ const initLandingPage = () => {
             let loaded = 0;
             const total = resourceList.length;
 
-            const updateProgress = () => {
+            const updateProgress = (url) => {
                 const pct = Math.round((loaded / total) * 100);
                 if (status) status.textContent = `[ ${pct}% ]`;
                 if (progress) progress.style.width = `${pct}%`;
+                if (assetLabel && url) {
+                    const filename = url.split('/').pop();
+                    assetLabel.textContent = `FETCH: ${filename}`;
+                }
             };
 
             // Fetch all resources for this line
@@ -257,11 +269,11 @@ const initLandingPage = () => {
                     .then(res => {
                         if (!res.ok) throw new Error(`${res.status}`);
                         loaded++;
-                        updateProgress();
+                        updateProgress(url);
                     })
                     .catch(() => {
                         loaded++;
-                        updateProgress();
+                        updateProgress(url);
                     })
             );
 
@@ -271,13 +283,13 @@ const initLandingPage = () => {
                     await new Promise(r => setTimeout(r, minDuration - elapsed));
                 }
                 
-                markLineDone(line, status, progress);
+                markLineDone(line, status, progress, assetLabel);
                 setTimeout(resolve, 60);
             });
         });
     };
 
-    const markLineDone = (line, status, progress) => {
+    const markLineDone = (line, status, progress, assetLabel) => {
         line.classList.remove('boot--active');
         line.classList.add('boot--done');
         if (status) {
@@ -286,6 +298,7 @@ const initLandingPage = () => {
             status.classList.add('landing__boot-status--done');
         }
         if (progress) progress.style.width = '100%';
+        if (assetLabel) assetLabel.textContent = 'SYNC_COMPLETE';
     };
 
     const revealCTA = async () => {
