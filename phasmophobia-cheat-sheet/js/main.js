@@ -225,6 +225,125 @@ const initLandingPage = () => {
         line.appendChild(progress);
     });
 
+    // --- Kinetic D.O.T.S. Matrix Simulation Logic ---
+    const initDotsMatrix = () => {
+        const grid = document.getElementById('dots-grid');
+        const ghost = document.getElementById('dots-ghost');
+        const coords = document.getElementById('dots-coords');
+        const status = document.getElementById('dots-status');
+        
+        if (!grid) return;
+
+        // 1) Populate 300 kinetic laser dots in a 'Volume Projector' field
+        const dots = [];
+        for (let i = 0; i < 300; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'landing__dots-dot';
+            
+            // Random position in the field
+            const top = Math.random() * 100;
+            const left = Math.random() * 100;
+            dot.style.top = `${top}%`;
+            dot.style.left = `${left}%`;
+            
+            // Kinetic orbit vars
+            const radius = 5 + Math.random() * 15;
+            const duration = 15 + Math.random() * 20;
+            const delay = Math.random() * -duration;
+            
+            dot.style.setProperty('--orbit-radius', `${radius}px`);
+            dot.style.animation = `dots-orbit ${duration}s linear infinite`;
+            dot.style.animationDelay = `${delay}s`;
+
+            grid.appendChild(dot);
+            dots.push(dot);
+        }
+
+        // Ghost AI States
+        let ghostState = 'wander';
+        ghost.setAttribute('data-state', ghostState);
+
+        const updateGhostAI = () => {
+            const roll = Math.random();
+            if (roll > 0.9) ghostState = 'dash';
+            else if (roll > 0.7) ghostState = 'hidden';
+            else ghostState = 'wander';
+
+            ghost.setAttribute('data-state', ghostState);
+            
+            if (ghostState === 'hidden') ghost.classList.remove('is-visible');
+            else ghost.classList.add('is-visible');
+
+            // Schedule next AI check
+            const nextCheck = ghostState === 'dash' ? 2000 : 8000 + Math.random() * 5000;
+            setTimeout(updateGhostAI, nextCheck);
+        };
+        updateGhostAI();
+
+        let dotsInterval = setInterval(() => {
+            if (bootAborted) {
+                clearInterval(dotsInterval);
+                return;
+            }
+
+            const doneCount = bootLines.filter(l => l.classList.contains('boot--done')).length;
+            const progress = doneCount / bootLines.length;
+
+            // 2) Wake up dots based on progress
+            const activeCount = Math.floor(progress * dots.length);
+            dots.forEach((dot, i) => {
+                if (i < activeCount) dot.classList.add('is-active');
+                else dot.classList.remove('is-active');
+            });
+
+            // 3) Update status based on progress / state
+            if (ghostState === 'dash') {
+                status.textContent = 'HIGH_VELOCITY_MOTION';
+                status.style.color = '#f43f5e'; // Rose
+            } else if (ghostState === 'wander') {
+                status.textContent = 'SPECTRAL_MOTION_DETECTED';
+                status.style.color = '#22c55e';
+            } else {
+                status.textContent = 'SCANNING_IDLE';
+                status.style.color = 'rgba(34, 197, 94, 0.4)';
+            }
+
+            // 4) Distortion Logic (Proximity to Ghost)
+            if (ghostState !== 'hidden') {
+                const ghostRect = ghost.getBoundingClientRect();
+                const gridRect = grid.getBoundingClientRect();
+                
+                if (coords) {
+                    const x = ((ghostRect.left - gridRect.left) / gridRect.width * 10).toFixed(1);
+                    const y = ((ghostRect.top - gridRect.top) / gridRect.height * 10).toFixed(1);
+                    coords.textContent = `POS [${x}, ${y}]`;
+                }
+
+                dots.forEach(dot => {
+                    const dotRect = dot.getBoundingClientRect();
+                    const dx = dotRect.left - (ghostRect.left + ghostRect.width / 2);
+                    const dy = dotRect.top - (ghostRect.top + ghostRect.height / 2);
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+
+                    if (dist < 70) {
+                        dot.classList.add('is-distorted');
+                        dot.style.setProperty('--jitter-x', `${(Math.random() - 0.5) * 8}px`);
+                        dot.style.setProperty('--jitter-y', `${(Math.random() - 0.5) * 8}px`);
+                    } else {
+                        dot.classList.remove('is-distorted');
+                    }
+                });
+            } else {
+                dots.forEach(d => d.classList.remove('is-distorted'));
+                if (coords) coords.textContent = 'POS [---, ---]';
+            }
+
+            // NOTE: We no longer clearInterval(dotsInterval) so the ghost logic persists!
+        }, 80);
+    };
+
+    initDotsMatrix();
+
     /**
      * Load a single boot line's real resources with animated progress.
      * Fetches all URLs in data-boot-resources, animates the percentage
@@ -372,6 +491,8 @@ const initLandingPage = () => {
     // === DECONSTRUCT EXIT ANIMATION (Integrity Breach) ===
     const deconstructAndEnter = () => {
         const appShell = document.getElementById('app-shell');
+        const dotsConsole = document.getElementById('dots-console');
+        const dotsStatus = document.getElementById('dots-status');
 
         // 1) Trigger System Breach (Pulse & Flicker)
         overlay.classList.add('landing--deconstructing');
@@ -379,15 +500,18 @@ const initLandingPage = () => {
         // Target elements
         const header = overlay.querySelector('.landing__header');
         const footer = overlay.querySelector('.landing__footer');
-        const scanner = overlay.querySelector('.landing__scanner');
         const sideLabel = overlay.querySelector('.landing__side-label');
         const glows = overlay.querySelectorAll('.landing__glow');
 
         // 2) The Destruction Sequence (Cascading "Avalanche" Timing)
         
-        // t=50ms: Scanner begins its high-intensity implosion early
+        // t=50ms: D.O.T.S. Matrix begins its high-intensity implosion early
         setTimeout(() => {
-            if (scanner) scanner.classList.add('decon--implode');
+            if (dotsConsole) dotsConsole.classList.add('is-deconstructing');
+            if (dotsStatus) {
+                dotsStatus.textContent = 'TERMINATING_SYSTEM_ACCESS';
+                dotsStatus.style.color = '#f43f5e';
+            }
         }, 50);
 
         // t=100ms: Initial Shred of outer UI

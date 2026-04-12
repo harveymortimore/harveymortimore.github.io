@@ -209,226 +209,226 @@
   gap: 48px;
 }
 
-/* --- Spectral Scanner --- */
-.landing__scanner {
+/* --- D.O.T.S. Projector Tier 3 (Spirit Matrix) --- */
+.landing__dots-console {
   position: relative;
-  width: 420px;
-  height: 280px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
+  width: 580px;
+  height: 420px;
+  background: #0f1115;
+  border: 10px solid #2a2e35;
+  border-radius: 12px;
+  box-shadow: 
+    0 30px 60px rgba(0,0,0,0.8),
+    inset 0 0 20px rgba(0,0,0,0.5);
+  padding: 12px;
   opacity: 0;
   animation: landing-fade-in 1s ease 0.3s forwards;
+  overflow: hidden;
 }
 
-/* Radar ring decorations */
-.landing__scanner-ring {
-  position: absolute;
-  border: 1px solid rgba(69, 71, 75, 0.2);
-  border-radius: 50%;
-}
-
-.landing__scanner-ring--outer {
-  width: 360px;
-  height: 360px;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-}
-
-.landing__scanner-ring--mid {
-  width: 260px;
-  height: 260px;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  border-color: rgba(69, 71, 75, 0.1);
-}
-
-.landing__scanner-ring--inner {
-  width: 160px;
-  height: 160px;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  border-color: rgba(69, 71, 75, 0.05);
-}
-
-/* Scanning line sweep */
-.landing__scan-line {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 2px;
-  height: 50%;
-  transform-origin: 50% 0%;
-  background: linear-gradient(to bottom, rgba(255, 140, 0, 0.7), transparent);
-  box-shadow: 0 0 12px rgba(255, 140, 0, 0.3);
-  animation: scan-sweep 4s linear infinite;
-  z-index: 2;
-}
-
-/* Spectral waveform bars */
-.landing__waveform {
+.landing__dots-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #050608;
+  border-radius: 4px;
+  overflow: hidden;
   display: flex;
-  align-items: flex-end;
-  gap: 4px;
-  height: 180px;
-  padding: 0 20px;
-  z-index: 3;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 50px rgba(0,0,0,1);
 }
 
-.landing__waveform-bar {
-  width: 8px;
-  border-radius: 2px 2px 0 0;
-  animation: waveform-pulse 3s ease-in-out infinite alternate;
-  transform-origin: bottom;
+.landing__dots-grid {
+  position: relative;
+  width: 90%;
+  height: 85%;
+  z-index: 2;
+  /* Grid removed for kinetic freedom */
 }
 
-/* Individual bar styling — orange gradient */
-.landing__waveform-bar:nth-child(1) {
-  height: 12px;
-  background: rgba(255, 140, 0, 0.15);
-  animation-delay: 0s;
+.landing__dots-dot {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #0f2b1c; /* Muted idle state */
+  border-radius: 50%;
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+  will-change: transform, background, box-shadow;
 }
 
-.landing__waveform-bar:nth-child(2) {
-  height: 20px;
-  background: rgba(255, 140, 0, 0.25);
-  animation-delay: 0.1s;
+/* Kinetic Orbit Animation (Varied via JS) */
+@keyframes dots-orbit {
+  from { transform: rotate(0deg) translateX(var(--orbit-radius)) rotate(0deg); }
+  to   { transform: rotate(360deg) translateX(var(--orbit-radius)) rotate(-360deg); }
 }
 
-.landing__waveform-bar:nth-child(3) {
-  height: 32px;
-  background: rgba(255, 140, 0, 0.3);
-  animation-delay: 0.2s;
+/* Active/Alert states for dots */
+.landing__dots-dot.is-active {
+  background: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.3);
 }
 
-.landing__waveform-bar:nth-child(4) {
-  height: 48px;
-  background: rgba(255, 140, 0, 0.4);
-  animation-delay: 0.3s;
+.landing__dots-dot.is-distorted {
+  background: #fff;
+  box-shadow: 
+    0 0 20px #22c55e,
+    0 0 40px rgba(34, 197, 94, 0.4);
+  transform: translate(var(--jitter-x), var(--jitter-y)) scale(2.2);
+  z-index: 10;
+  transition: none; /* Instant reaction */
 }
 
-.landing__waveform-bar:nth-child(5) {
-  height: 72px;
-  background: rgba(255, 140, 0, 0.5);
-  animation-delay: 0.15s;
+/* Scanning Beam */
+.landing__dots-beam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(34, 197, 94, 0.3) 20%,
+    rgba(34, 197, 94, 0.3) 80%,
+    transparent
+  );
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.2);
+  z-index: 5;
+  animation: dots-beam-sweep 8s linear infinite;
+  pointer-events: none;
 }
 
-.landing__waveform-bar:nth-child(6) {
-  height: 95px;
-  background: rgba(255, 140, 0, 0.6);
-  animation-delay: 0.25s;
+@keyframes dots-beam-sweep {
+  0%   { left: 0%; opacity: 0; }
+  5%   { opacity: 1; }
+  95%  { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
 }
 
-.landing__waveform-bar:nth-child(7) {
-  height: 110px;
-  background: rgba(255, 140, 0, 0.7);
-  animation-delay: 0.35s;
+/* Spectral Silhouette (The Ghost) */
+.landing__dots-ghost {
+  position: absolute;
+  width: 140px;
+  height: 200px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(34, 197, 94, 0.08) 0%,
+    transparent 80%
+  );
+  filter: blur(30px);
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1s ease;
 }
 
-.landing__waveform-bar:nth-child(8) {
-  height: 130px;
-  background: rgba(255, 140, 0, 0.8);
-  animation-delay: 0.2s;
+.landing__dots-ghost.is-visible {
+  opacity: 1;
 }
 
-.landing__waveform-bar:nth-child(9) {
-  height: 150px;
-  background: rgba(255, 140, 0, 0.9);
-  animation-delay: 0.4s;
+/* Ghost state animations */
+.landing__dots-ghost[data-state="wander"] {
+  animation: ghost-wander 10s ease-in-out infinite alternate;
 }
 
-.landing__waveform-bar:nth-child(10) {
-  height: 160px;
-  background: #FF8C00;
-  animation-delay: 0.3s;
+.landing__dots-ghost[data-state="dash"] {
+  animation: ghost-dash 1.2s cubic-bezier(0.4, 0, 1, 1) infinite;
 }
 
-.landing__waveform-bar:nth-child(11) {
-  height: 140px;
-  background: rgba(255, 140, 0, 0.85);
-  animation-delay: 0.15s;
+@keyframes ghost-wander {
+  0%   { transform: translate(-220px, -60px) scale(0.8) rotate(-5deg); }
+  50%  { transform: translate(60px, 40px) scale(1.1) rotate(10deg); }
+  100% { transform: translate(220px, -30px) scale(0.9) rotate(-8deg); }
 }
 
-.landing__waveform-bar:nth-child(12) {
-  height: 105px;
-  background: rgba(255, 140, 0, 0.6);
-  animation-delay: 0.35s;
+@keyframes ghost-dash {
+  0%   { transform: translate(-400px, 0) scaleX(2) scaleY(0.5); opacity: 0; }
+  20%  { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { transform: translate(400px, 10px) scaleX(2) scaleY(0.5); opacity: 0; }
 }
 
-.landing__waveform-bar:nth-child(13) {
-  height: 75px;
-  background: rgba(255, 140, 0, 0.45);
-  animation-delay: 0.25s;
+/* --- Deconstruction Sequence --- */
+.landing__dots-console.is-deconstructing .landing__dots-dot {
+  animation: dots-implode 0.8s cubic-bezier(0.6, 0, 1, 1) forwards !important;
 }
 
-/* Blue accent bars */
-.landing__waveform-bar:nth-child(14) {
-  height: 50px;
-  background: rgba(74, 144, 226, 0.3);
-  animation-delay: 0.1s;
+@keyframes dots-implode {
+  to { 
+    top: 50%; 
+    left: 50%; 
+    opacity: 0; 
+    transform: scale(0); 
+    box-shadow: 0 0 20px #22c55e;
+  }
 }
 
-.landing__waveform-bar:nth-child(15) {
-  height: 80px;
-  background: rgba(74, 144, 226, 0.5);
-  animation-delay: 0.2s;
+.landing__dots-console.is-deconstructing .landing__dots-hud {
+  color: #ef4444;
+  animation: hud-error-flicker 0.1s infinite;
 }
 
-.landing__waveform-bar:nth-child(16) {
-  height: 55px;
-  background: rgba(74, 144, 226, 0.35);
-  animation-delay: 0.3s;
+@keyframes hud-error-flicker {
+  0% { opacity: 0.2; }
+  100% { opacity: 1; }
 }
 
-/* Trailing bars */
-.landing__waveform-bar:nth-child(17) {
-  height: 90px;
-  background: rgba(255, 140, 0, 0.5);
-  animation-delay: 0.4s;
+.landing__dots-console.is-deconstructing .landing__dots-ghost {
+  animation: ghost-singularity 0.6s ease-in forwards;
 }
 
-.landing__waveform-bar:nth-child(18) {
-  height: 65px;
-  background: rgba(255, 140, 0, 0.35);
-  animation-delay: 0.15s;
+@keyframes ghost-singularity {
+  0%   { filter: blur(30px) brightness(1); }
+  50%  { filter: blur(10px) brightness(5); transform: translate(0,0) scale(4); opacity: 1; }
+  100% { filter: blur(0px) brightness(10); transform: translate(0,0) scale(0); opacity: 0; }
 }
 
-.landing__waveform-bar:nth-child(19) {
-  height: 40px;
-  background: rgba(255, 140, 0, 0.2);
-  animation-delay: 0.25s;
+.landing__dots-console.is-deconstructing .landing__dots-beam {
+  display: none;
 }
 
-.landing__waveform-bar:nth-child(20) {
-  height: 20px;
-  background: rgba(69, 71, 75, 0.3);
-  animation-delay: 0.35s;
+/* Technical HUD Overlays */
+.landing__dots-hud {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: #22c55e;
+  opacity: 0.6;
+  letter-spacing: 0.1em;
+  z-index: 10;
+  pointer-events: none;
+  padding: 12px;
 }
 
-/* Scanner corner labels */
+.landing__dots-hud--tl { top: 0; left: 0; }
+.landing__dots-hud--tr { top: 0; right: 0; }
+.landing__dots-hud--bl { bottom: 0; left: 0; }
+.landing__dots-hud--br { bottom: 0; right: 0; }
+
+.landing__dots-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    transparent 40%,
+    rgba(0,0,0,0.6) 100%
+  );
+  z-index: 15;
+  pointer-events: none;
+}
+
+/* Reusing corner labels for orientation */
 .landing__scanner-label {
   position: absolute;
-  font-family: var(--font-label);
+  font-family: var(--font-mono);
   font-size: 9px;
-  letter-spacing: 0.05em;
-  z-index: 5;
+  font-weight: bold;
+  color: rgba(34, 197, 94, 0.3);
 }
 
-.landing__scanner-label--phase {
-  top: 8px;
-  left: 20px;
-  color: #4A90E2;
-}
-
-.landing__scanner-label--gain {
-  bottom: 8px;
-  right: 20px;
-  color: #FF8C00;
-}
-
+.landing__scanner-label--phase { bottom: -28px; left: 0; }
+.landing__scanner-label--gain { bottom: -28px; right: 0; }
 
 /* --- Boot Sequence --- */
 .landing__boot {

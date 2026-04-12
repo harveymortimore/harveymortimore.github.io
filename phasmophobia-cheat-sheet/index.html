@@ -49,38 +49,26 @@
     <!-- Main Content -->
     <main class="landing__content">
 
-      <!-- Spectral Scanner -->
-      <div class="landing__scanner">
-        <div class="landing__scanner-ring landing__scanner-ring--outer"></div>
-        <div class="landing__scanner-ring landing__scanner-ring--mid"></div>
-        <div class="landing__scanner-ring landing__scanner-ring--inner"></div>
-        <div class="landing__scan-line"></div>
+      <!-- D.O.T.S. Projector Tier 3 (Spirit Matrix) -->
+      <div class="landing__dots-console" id="dots-console">
+        <div class="landing__dots-screen">
+          <!-- The laser grid (300 dots) -->
+          <div class="landing__dots-grid" id="dots-grid"></div>
+          
+          <!-- Scanning Beam -->
+          <div class="landing__dots-beam"></div>
+          
+          <!-- Spectral Silhouette (The Ghost) -->
+          <div class="landing__dots-ghost" id="dots-ghost"></div>
 
-        <div class="landing__waveform">
-          <div class="landing__waveform-bar"></div>
-          <div class="landing__waveform-bar"></div>
-          <div class="landing__waveform-bar"></div>
-          <div class="landing__waveform-bar"></div>
-          <div class="landing__waveform-bar"></div>
-          <div class="landing__waveform-bar"></div>
-          <div class="landing__waveform-bar"></div>
-          <div class="landing__waveform-bar"></div>
-          <div class="landing__waveform-bar"></div>
-          <div class="landing__waveform-bar"></div>
-          <div class="landing__waveform-bar"></div>
-          <div class="landing__waveform-bar"></div>
-          <div class="landing__waveform-bar"></div>
-          <div class="landing__waveform-bar"></div>
-          <div class="landing__waveform-bar"></div>
-          <div class="landing__waveform-bar"></div>
-          <div class="landing__waveform-bar"></div>
-          <div class="landing__waveform-bar"></div>
-          <div class="landing__waveform-bar"></div>
-          <div class="landing__waveform-bar"></div>
+          <!-- Technical HUD -->
+          <div class="landing__dots-hud landing__dots-hud--tl">MATRIX_STABILITY: 99.2%</div>
+          <div class="landing__dots-hud landing__dots-hud--tr">FREQ: 5.4GHz</div>
+          <div class="landing__dots-hud landing__dots-hud--bl" id="dots-coords">POS [0, 0]</div>
+          <div class="landing__dots-hud landing__dots-hud--br" id="dots-status">NO_MOTION_DETECTED</div>
+
+          <div class="landing__dots-vignette"></div>
         </div>
-
-        <span class="landing__scanner-label landing__scanner-label--phase">PHASE: SPECTRAL_SYNC</span>
-        <span class="landing__scanner-label landing__scanner-label--gain">GAIN: +42.8dB</span>
       </div>
 
       <!-- Boot Sequence -->
