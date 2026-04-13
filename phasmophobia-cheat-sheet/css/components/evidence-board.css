@@ -98,3 +98,57 @@
   opacity: 1 !important; /* Force full intensity on the strike */
   box-shadow: 0 0 12px rgba(239, 68, 68, 0.7);
 }
+
+/* ======== RESPONSIVE: Evidence Board ======== */
+
+/* Small desktops & weird laptops */
+@media (max-width: 1280px) {
+  [data-id="terminal-evidence"] {
+    gap: 40px;
+  }
+}
+
+/* Tablets */
+@media (max-width: 1024px) {
+  [data-id="terminal-evidence"] {
+    grid-template-columns: 240px 1fr;
+    gap: 32px;
+  }
+}
+
+/* Tablets portrait & large phones */
+@media (max-width: 768px) {
+  [data-id="terminal-evidence"] {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .evidence-panel {
+    position: static;
+  }
+  .evidence-panel__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 8px;
+  }
+  .panel__header {
+    margin-bottom: 16px;
+  }
+  .panel__title {
+    font-size: 22px;
+  }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  .evidence-panel__list {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .evidence-btn {
+    font-size: 11px;
+    padding: 6px 2px;
+  }
+  .panel__title {
+    font-size: 18px;
+  }
+}

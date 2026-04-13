@@ -263,11 +263,26 @@ window.renderGhostDossier = (container, ghostName, options = {}) => {
     const iconWrap = clone.querySelector('.giant-entity-card__icon-wrap');
     if (iconImg) {
         const sanitizedName = ghost.name.toLowerCase().replace(/^the\s+/, '').replace(/\s+/g, '_');
+        
+        // Add loading state
+        if (iconWrap) iconWrap.classList.add('is-loading');
+        iconImg.classList.remove('is-loaded');
+
         iconImg.src = `assets/icons/${sanitizedName}.webp`;
         iconImg.alt = `${ghost.name} Portrait`;
+
+        iconImg.onload = () => {
+            if (iconWrap) iconWrap.classList.remove('is-loading');
+            iconImg.classList.add('is-loaded');
+        };
+
         iconImg.onerror = () => {
             iconImg.src = 'assets/icons/silhouette.webp';
-            if (iconWrap) iconWrap.classList.add('is-silhouette');
+            if (iconWrap) {
+                iconWrap.classList.remove('is-loading');
+                iconWrap.classList.add('is-silhouette');
+            }
+            iconImg.classList.add('is-loaded');
             iconImg.onerror = null;
         };
     }

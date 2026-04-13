@@ -121,3 +121,129 @@
   overflow-y: auto;
 }
 
+/* ======== RESPONSIVE: Sidebar & Layout ======== */
+
+/* Small desktops & weird laptops */
+@media (max-width: 1280px) {
+  .content {
+    padding: 24px 32px;
+  }
+}
+
+/* Tablets & small laptops */
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 72px;
+    min-width: 72px;
+    padding: 20px 0;
+  }
+  .sidebar__header {
+    margin-bottom: 24px;
+  }
+  .sidebar__title {
+    font-size: 9px;
+  }
+  .sidebar__id {
+    display: none;
+  }
+  .sidebar__item span {
+    display: none;
+  }
+  .sidebar__item svg {
+    width: 20px;
+    height: 20px;
+  }
+  .sidebar__item {
+    padding: 12px 0;
+  }
+  .sidebar__btn span {
+    display: none;
+  }
+  .content {
+    padding: 24px;
+  }
+}
+
+/* Tablets portrait & large phones */
+@media (max-width: 768px) {
+  .layout {
+    flex-direction: column;
+    height: calc(100vh - 52px); /* match reduced navbar */
+  }
+  .sidebar {
+    width: 100%;
+    min-width: unset;
+    height: 56px;
+    flex-direction: row;
+    border-right: none;
+    border-top: 1px solid var(--border-color);
+    padding: 0 8px;
+    order: 2; /* Push to bottom */
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background-color: var(--bg-card);
+  }
+  .sidebar__header {
+    display: none;
+  }
+  .sidebar__nav {
+    flex-direction: row;
+    gap: 0;
+    justify-content: space-around;
+    align-items: center;
+    height: 100%;
+  }
+  .sidebar__item {
+    padding: 8px 4px;
+    gap: 2px;
+    border-left: none;
+    border-bottom: 2px solid transparent;
+    flex: 1;
+  }
+  .sidebar__item--active {
+    border-left-color: transparent;
+    border-bottom-color: var(--color-primary);
+  }
+  .sidebar__item span {
+    display: block;
+    font-size: 8px;
+  }
+  .sidebar__item svg {
+    width: 18px;
+    height: 18px;
+  }
+  .sidebar__footer {
+    display: none;
+  }
+  .content {
+    flex-grow: 1;
+    padding: 16px;
+    order: 1;
+    height: calc(100% - 56px);
+    padding-bottom: 72px; /* Clear bottom bar */
+  }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  .layout {
+    height: calc(100vh - 48px); /* match smallest navbar */
+  }
+  .sidebar {
+    height: 52px;
+  }
+  .sidebar__item span {
+    font-size: 7px;
+  }
+  .sidebar__item svg {
+    width: 16px;
+    height: 16px;
+  }
+  .content {
+    padding: 12px;
+    padding-bottom: 68px;
+  }
+}

@@ -443,6 +443,25 @@ const initLandingPage = () => {
     const runBootSequence = async () => {
         await new Promise(r => setTimeout(r, 400));
 
+        // 1) Dynamic Asset Discovery: Fetch manifest
+        let manifestAssets = [];
+        try {
+            const manifestRes = await fetch('assets/manifest.json');
+            if (manifestRes.ok) {
+                manifestAssets = await manifestRes.json();
+            }
+        } catch (e) {
+            console.warn("Asset manifest not found, falling back to hardcoded defaults.");
+        }
+
+        // 2) Inject manifest assets into the "FIELD MEDIA" boot line
+        if (manifestAssets.length > 0) {
+            const mediaLine = bootLines.find(l => (l.dataset.bootLabel || '').includes('FIELD MEDIA'));
+            if (mediaLine) {
+                mediaLine.dataset.bootResources = manifestAssets.join(',');
+            }
+        }
+
         // Start skip button timer (Only shows after 6s of loading)
         if (skipBtn) {
             window.skipBtnTimer = setTimeout(() => {

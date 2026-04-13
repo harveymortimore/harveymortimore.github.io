@@ -151,3 +151,94 @@
   opacity: 0.45;
   border-left-color: var(--text-muted);
 }
+
+/* ======== RESPONSIVE: Entity Cards ======== */
+
+/* Tablets */
+@media (max-width: 1024px) {
+  .entities-panel__list {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .ghost-card {
+    padding: 20px;
+  }
+  .ghost-card__title {
+    font-size: 18px;
+  }
+}
+
+/* Tablets portrait & large phones */
+@media (max-width: 768px) {
+  .entities-panel__list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .ghost-card {
+    padding: 12px;
+  }
+  .ghost-card__title {
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+  .ghost-card__header {
+    margin-bottom: 8px;
+  }
+  .ghost-card__content {
+    display: none; /* Hide heavy description logic on mobile to reduce clunk */
+  }
+  .ghost-card__evidence {
+    padding-top: 8px;
+    margin-top: 8px;
+    gap: 4px;
+  }
+  .ghost-evidence-item {
+    font-size: 8px;
+    padding: 4px 6px;
+  }
+  .ghost-evidence-item__icon {
+    width: 12px;
+    height: 12px;
+  }
+  .tag-pill {
+    padding: 2px 6px;
+    font-size: 8px;
+  }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  .entities-panel__list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .ghost-card {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .ghost-card__header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+  .ghost-card__title {
+    font-size: 14px;
+    margin-bottom: 0;
+  }
+  .ghost-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 4px;
+    margin-top: 0;
+  }
+  .ghost-card__evidence {
+    border-top: none;
+    padding-top: 4px;
+    margin-top: 4px;
+  }
+}

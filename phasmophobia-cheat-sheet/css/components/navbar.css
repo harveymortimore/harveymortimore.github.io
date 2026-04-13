@@ -104,3 +104,60 @@
   width: 20px;
   height: 20px;
 }
+
+/* ======== RESPONSIVE: Navbar ======== */
+
+/* Tablets & small laptops */
+@media (max-width: 1024px) {
+  .navbar__search {
+    width: 180px;
+  }
+  .navbar__menu {
+    gap: 16px;
+    margin-left: 20px;
+  }
+}
+
+/* Tablets portrait & large phones */
+@media (max-width: 768px) {
+  .navbar {
+    height: 52px;
+    padding: 0 16px;
+  }
+  .navbar__brand {
+    font-size: 13px;
+  }
+  .navbar__menu {
+    gap: 12px;
+    margin-left: 16px;
+  }
+  .navbar__link {
+    font-size: 10px;
+    letter-spacing: 0.5px;
+  }
+  .navbar__search {
+    display: none;
+  }
+  .navbar__controls {
+    gap: 8px;
+  }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  .navbar {
+    height: 48px;
+    padding: 0 12px;
+  }
+  .navbar__brand {
+    font-size: 12px;
+    letter-spacing: 0.5px;
+  }
+  .navbar__menu {
+    gap: 8px;
+    margin-left: 12px;
+  }
+  .navbar__link {
+    font-size: 9px;
+  }
+}

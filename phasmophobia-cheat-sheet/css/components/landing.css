@@ -7,8 +7,14 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto; /* Allow scrolling on smaller viewports */
   transition: opacity 0.8s ease, visibility 0.8s ease;
+  scrollbar-width: none;
+}
+
+.landing::-webkit-scrollbar {
+  display: none;
 }
 
 .landing--hidden {
@@ -121,6 +127,12 @@
   animation: landing-fade-in 1s ease 1s forwards;
 }
 
+@media (max-width: 1024px) {
+  .landing__side-label {
+    display: none;
+  }
+}
+
 /* --- Footer --- */
 .landing__footer {
   position: absolute;
@@ -207,13 +219,24 @@
   flex-direction: column;
   align-items: center;
   gap: 48px;
+  width: 100%;
+  padding: 80px 20px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+  .landing__content {
+    gap: 32px;
+  }
 }
 
 /* --- D.O.T.S. Projector Tier 3 (Spirit Matrix) --- */
 .landing__dots-console {
   position: relative;
   width: 580px;
+  max-width: 90vw;
   height: 420px;
+  aspect-ratio: 580 / 420;
   background: #0f1115;
   border: 10px solid #2a2e35;
   border-radius: 12px;
@@ -224,6 +247,13 @@
   opacity: 0;
   animation: landing-fade-in 1s ease 0.3s forwards;
   overflow: hidden;
+}
+
+@media (max-width: 600px) {
+  .landing__dots-console {
+    height: auto;
+    border-width: 6px;
+  }
 }
 
 .landing__dots-screen {
@@ -598,10 +628,20 @@
   letter-spacing: 0.3em;
   text-transform: uppercase;
   padding: 18px 56px;
+  width: min-content;
+  white-space: nowrap;
   border: none;
   cursor: pointer;
   transition: box-shadow 0.3s ease, transform 0.15s ease;
   z-index: 1;
+}
+
+@media (max-width: 480px) {
+  .landing__cta {
+    padding: 14px 32px;
+    font-size: 14px;
+    letter-spacing: 0.2em;
+  }
 }
 
 .landing__cta:hover {
@@ -893,44 +933,246 @@
   opacity: 1;
 }
 
-/* Responsive */
-@media (max-width: 600px) {
-  .landing__scanner {
-    width: 300px;
-    height: 200px;
-  }
+/* ======== RESPONSIVE: Landing Page (Comprehensive) ======== */
 
-  .landing__waveform {
-    height: 120px;
-    gap: 3px;
+/* Small desktops & compact laptops (1280px) */
+@media (max-width: 1280px) {
+  .landing__dots-console {
+    width: 500px;
   }
-
-  .landing__waveform-bar {
-    width: 5px;
+  .landing__boot {
+    max-width: 420px;
   }
+}
 
+/* Tablets landscape (1024px) */
+@media (max-width: 1024px) {
+  .landing__dots-console {
+    width: 460px;
+  }
+  .landing__boot {
+    max-width: 400px;
+  }
+  .landing__content {
+    gap: 36px;
+    padding: 70px 24px;
+  }
+  .landing__header {
+    padding: 16px 24px;
+  }
+  .landing__footer {
+    padding: 16px 24px;
+  }
+}
+
+/* Tablets portrait & large phones (768px) */
+@media (max-width: 768px) {
+  .landing__dots-console {
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    border-width: 6px;
+    padding: 8px;
+  }
+  .landing__content {
+    gap: 28px;
+    padding: 60px 16px;
+  }
+  .landing__header {
+    position: relative;
+    padding: 12px 16px;
+  }
+  .landing__footer {
+    position: relative;
+    padding: 12px 16px;
+  }
+  .landing__boot {
+    max-width: 100%;
+    padding: 0 8px;
+  }
+  .landing__boot-line {
+    font-size: 10px;
+    gap: 8px;
+  }
+  .landing__boot-asset {
+    display: none;
+  }
+  .landing__brand {
+    font-size: 15px;
+  }
+  .landing__status-text {
+    font-size: 9px;
+    display: none;
+  }
+  .landing__skip {
+    bottom: auto;
+    position: relative;
+    margin-top: 8px;
+  }
   .landing__cta {
     padding: 14px 36px;
     font-size: 14px;
     letter-spacing: 0.2em;
   }
+}
 
+/* Small phones (480px) */
+@media (max-width: 480px) {
+  .landing__dots-console {
+    max-width: 100%;
+    border-width: 4px;
+    border-radius: 8px;
+    padding: 6px;
+  }
+  .landing__content {
+    gap: 20px;
+    padding: 48px 12px;
+  }
+  .landing__header {
+    padding: 10px 12px;
+  }
+  .landing__brand {
+    font-size: 13px;
+  }
+  .landing__footer {
+    padding: 10px 12px;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .landing__build {
+    font-size: 8px;
+    text-align: center;
+  }
+  .landing__boot-line {
+    font-size: 9px;
+    gap: 6px;
+    padding: 4px 0;
+  }
+  .landing__boot-dot {
+    width: 3px;
+    height: 3px;
+  }
+  .landing__boot-status {
+    font-size: 9px;
+    min-width: 50px;
+  }
+  .landing__cta {
+    padding: 12px 28px;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+  }
+  .landing__protocol-text {
+    font-size: 9px;
+  }
+  .landing__protocol-line {
+    width: 40px;
+  }
+  .landing__dots-hud {
+    font-size: 7px;
+    padding: 6px;
+  }
+}
+
+/* Very small phones (360px) */
+@media (max-width: 360px) {
+  .landing__content {
+    gap: 16px;
+    padding: 40px 8px;
+  }
+  .landing__cta {
+    padding: 10px 20px;
+    font-size: 12px;
+  }
+  .landing__boot-line {
+    font-size: 8px;
+  }
+}
+
+/* Ultra-wide / Large screens (1920px+) */
+@media (min-width: 1920px) {
+  .landing__dots-console {
+    width: 680px;
+    height: 500px;
+  }
+  .landing__boot {
+    max-width: 580px;
+  }
+  .landing__content {
+    gap: 56px;
+  }
+}
+
+/* ======== HEIGHT-BASED: Short screens (common laptops 1366x768, etc.) ======== */
+
+/* Compact height (covers most 768px-height laptops) */
+@media (max-height: 800px) {
+  .landing__header {
+    position: relative;
+    padding: 10px 24px;
+  }
+  .landing__footer {
+    position: relative;
+    padding: 10px 24px;
+  }
   .landing__side-label {
     display: none;
   }
-
-  .landing__scanner-ring--outer {
-    width: 260px;
-    height: 260px;
+  .landing__content {
+    gap: 24px;
+    padding: 16px 24px;
   }
-
-  .landing__scanner-ring--mid {
-    width: 180px;
-    height: 180px;
+  .landing__dots-console {
+    width: 440px;
+    max-width: 90vw;
+    height: 280px;
   }
+  .landing__boot {
+    max-width: 440px;
+    gap: 4px;
+  }
+  .landing__boot-line {
+    padding: 4px 0;
+    font-size: 10px;
+  }
+  .landing__boot-asset {
+    display: none;
+  }
+  .landing__cta {
+    padding: 14px 40px;
+    font-size: 14px;
+  }
+  .landing__audio-viz {
+    display: none;
+  }
+}
 
-  .landing__scanner-ring--inner {
-    width: 100px;
-    height: 100px;
+/* Very compact height (landscape phones, very small laptops) */
+@media (max-height: 600px) {
+  .landing__dots-console {
+    width: 320px;
+    height: 200px;
+    border-width: 6px;
+  }
+  .landing__content {
+    gap: 16px;
+    padding: 8px 16px;
+  }
+  .landing__boot {
+    gap: 2px;
+  }
+  .landing__boot-line {
+    font-size: 9px;
+    padding: 3px 0;
+  }
+  .landing__cta {
+    padding: 10px 28px;
+    font-size: 12px;
+  }
+  .landing__footer {
+    padding: 6px 16px;
+  }
+  .landing__header {
+    padding: 6px 16px;
   }
 }

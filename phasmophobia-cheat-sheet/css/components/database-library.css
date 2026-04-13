@@ -181,9 +181,23 @@
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
-  opacity: 0.85;
+  opacity: 0;
   filter: grayscale(0.2) brightness(1.2);
   mask-image: radial-gradient(circle, black 60%, transparent 100%);
+  transition: opacity 0.5s ease;
+}
+
+.giant-entity-card__icon.is-loaded {
+  opacity: 0.85;
+}
+
+.giant-entity-card__icon-wrap.is-loading {
+  animation: portrait-pulse 2s ease-in-out infinite;
+}
+
+@keyframes portrait-pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 0.8; }
 }
 
 .giant-entity-card__icon-wrap.is-silhouette {
@@ -699,21 +713,362 @@
   box-shadow: 0 0 10px rgba(244, 63, 94, 0.5);
 }
 
-/* Responsive adjustments */
-@media (max-width: 1200px) {
-  .reader-dossier {
-    grid-template-columns: 1fr;
+/* ======== RESPONSIVE: Library Layout (Comprehensive) ======== */
+
+/* Small desktops & weird laptops */
+@media (max-width: 1280px) {
+  .library-layout {
+    grid-template-columns: 260px 1fr;
     gap: 32px;
   }
+  .library-layout__reader {
+    padding: 24px;
+  }
+  .reader-dossier {
+    gap: 32px;
+  }
+  .diagnostic-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
 
+/* Tablets */
+@media (max-width: 1024px) {
+  .library-layout {
+    grid-template-columns: 200px 1fr;
+    gap: 20px;
+  }
+  .library-layout__reader {
+    padding: 20px;
+  }
+  .reader-dossier {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
   .reader-dossier__identity {
     border-right: none;
     padding-right: 0;
     border-bottom: 1px solid var(--border-color);
-    padding-bottom: 24px;
+    padding-bottom: 20px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .giant-entity-card__icon-wrap {
+    width: 120px;
+    height: 120px;
+  }
+  .giant-entity-card__title {
+    font-size: 22px;
+  }
+  .giant-desc-group {
+    grid-template-columns: 1fr;
+  }
+  .diagnostic-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .library-group__inner {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 4px 8px 8px;
+  }
+  .library-item {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+  .library-group-header {
+    padding: 8px 10px;
+    margin: 0 4px 2px;
+  }
+  .library-summary {
+    padding: 4px 8px;
+  }
+  .library-summary__label {
+    font-size: 7px;
+  }
+  .library-summary__value {
+    font-size: 12px;
+  }
+}
+
+/* Tablets portrait & large phones — REDESIGNED */
+@media (max-width: 768px) {
+  .library-layout {
+    grid-template-columns: 1fr;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    gap: 0;
   }
 
+  /* --- Compact Sidebar Strip --- */
+  .library-layout__sidebar {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--bg-card);
+  }
+  .library-layout__search {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+  .library-layout__search input {
+    font-size: 12px;
+  }
+  .library-layout__list {
+    margin-top: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    max-height: none;
+    padding: 0;
+    scrollbar-width: none;
+  }
+  .library-layout__list::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* --- Inline Summary Strip --- */
+  .library-summary {
+    padding: 4px 12px;
+    gap: 2px;
+    margin-bottom: 0;
+    border-bottom: none;
+    background: transparent;
+  }
+  .library-summary__item {
+    padding: 4px 6px;
+    border: none;
+    background: transparent;
+    flex-direction: row;
+    gap: 4px;
+    align-items: center;
+  }
+  .library-summary__label {
+    font-size: 7px;
+  }
+  .library-summary__value {
+    font-size: 11px;
+  }
+
+  /* --- Minimized Group Headers --- */
+  .library-group {
+    margin-bottom: 0;
+  }
+  .library-group-header {
+    padding: 6px 12px;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    border-bottom: 1px solid var(--border-color);
+    position: static;
+    background: var(--bg-surface-01);
+    gap: 8px;
+  }
+  .library-group-header__title {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+  .library-group-header__count {
+    font-size: 9px;
+    padding: 1px 5px;
+  }
+  .library-group-header__line {
+    display: none;
+  }
+  .library-group-header__toggle {
+    width: 12px;
+    height: 12px;
+  }
+
+  /* --- Horizontal Ghost Chips --- */
+  .library-group__content {
+    overflow: visible;
+  }
+  .library-group__inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 12px;
+  }
+  .library-item {
+    padding: 5px 12px;
+    font-size: 11px;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-surface-01);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .library-item:hover {
+    background: rgba(255, 126, 51, 0.08);
+    border-color: rgba(255, 126, 51, 0.3);
+  }
+  .library-item--active {
+    background: rgba(255, 126, 51, 0.12);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+
+  /* --- Reader Area --- */
+  .library-layout__reader {
+    padding: 16px;
+    overflow-y: visible;
+    height: auto;
+  }
+  .library-placeholder {
+    padding: 32px 16px;
+  }
+  .library-placeholder__icon {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 10px;
+  }
+  .library-placeholder__title {
+    font-size: 16px;
+  }
+
+  /* --- Dossier Adjustments --- */
+  .giant-entity-card__icon-wrap {
+    width: 100px;
+    height: 100px;
+  }
+  .giant-entity-card__title {
+    font-size: 20px;
+  }
+  .giant-entity-card__lore {
+    font-size: 12px;
+  }
+  .giant-desc-section {
+    padding: 12px;
+    font-size: 12.5px;
+  }
+  .diag-card {
+    padding: 10px 8px;
+  }
+  .diag-card__header {
+    font-size: 8px;
+  }
+  .diag-card__value {
+    font-size: 11px;
+  }
+  .diag-huge {
+    font-size: 15px;
+  }
+  .dossier-label {
+    margin-top: 16px;
+  }
+  .library-section-title {
+    font-size: 11px;
+  }
+  .giant-evidence-pill {
+    padding: 10px 12px;
+  }
+}
+
+/* Small phones — COMPACT CHIPS */
+@media (max-width: 480px) {
+  .library-layout__reader {
+    padding: 10px;
+  }
+  .library-layout__search {
+    padding: 6px 10px;
+  }
+  .library-group-header {
+    padding: 5px 10px;
+  }
+  .library-group-header__title {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+  .library-group__inner {
+    gap: 4px;
+    padding: 6px 10px;
+  }
+  .library-item {
+    padding: 4px 10px;
+    font-size: 10px;
+    border-radius: 3px;
+  }
+  .library-summary {
+    padding: 3px 10px;
+  }
+  .library-summary__value {
+    font-size: 10px;
+  }
+  .library-placeholder {
+    padding: 24px 12px;
+  }
+  .library-placeholder__title {
+    font-size: 14px;
+  }
+  .reader-dossier__identity {
+    align-items: flex-start;
+  }
+  .giant-entity-card__icon-wrap {
+    width: 72px;
+    height: 72px;
+  }
+  .giant-entity-card__title {
+    font-size: 17px;
+    text-align: left;
+  }
   .diagnostic-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
+  }
+  .giant-desc-section {
+    padding: 10px;
+    font-size: 12px;
+  }
+  .diag-huge {
+    font-size: 14px;
+  }
+  .giant-evidence-pill {
+    padding: 8px 10px;
+  }
+  .giant-evidence-pill__text {
+    font-size: 10px;
+  }
+}
+
+/* ======== HEIGHT-BASED: Short screens (1366x768 laptops etc.) ======== */
+
+
+@media (max-height: 800px) {
+  .library-layout {
+    height: calc(100vh - 100px);
+    max-height: calc(100vh - 100px);
+  }
+  .library-layout__search {
+    padding: 10px 12px;
+  }
+  .library-group-header {
+    padding: 8px 10px;
+    margin: 0 4px 2px;
+  }
+  .library-group-header__title {
+    font-size: 9px;
+  }
+  .library-item {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  .library-summary {
+    padding: 4px 10px;
+    margin-bottom: 4px;
+  }
+  .library-summary__value {
+    font-size: 12px;
+  }
+  .library-summary__label {
+    font-size: 7px;
+  }
+}
+
+@media (max-height: 800px) and (max-width: 768px) {
+  .library-layout {
+    height: auto;
+    max-height: none;
   }
 }
