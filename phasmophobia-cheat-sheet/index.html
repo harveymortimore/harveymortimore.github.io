@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="css/components/evidence-board.css">
   <link rel="stylesheet" href="css/components/entity-card.css">
   <link rel="stylesheet" href="css/components/database-library.css">
+  <link rel="stylesheet" href="css/components/timers.css">
   <link rel="stylesheet" href="css/components/landing.css">
 
   <!-- App Logic -->
@@ -20,6 +21,7 @@
   <script src="js/components/terminal.js" defer></script>
   <script src="js/components/library.js" defer></script>
   <script src="js/components/terminal-ghosts.js" defer></script>
+  <script src="js/components/terminal-timers.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 
@@ -54,10 +56,10 @@
         <div class="landing__dots-screen">
           <!-- The laser grid (300 dots) -->
           <div class="landing__dots-grid" id="dots-grid"></div>
-          
+
           <!-- Scanning Beam -->
           <div class="landing__dots-beam"></div>
-          
+
           <!-- Spectral Silhouette (The Ghost) -->
           <div class="landing__dots-ghost" id="dots-ghost"></div>
 
@@ -166,7 +168,7 @@
             <i data-lucide="user-search"></i>
             <span>GHOSTS</span>
           </a>
-          <a href="#" class="sidebar__item" data-action="switch-view" data-view="terminal-generic">
+          <a href="#" class="sidebar__item" data-action="switch-view" data-view="terminal-timers">
             <i data-lucide="timer"></i>
             <span>TIMERS</span>
           </a>
@@ -261,6 +263,228 @@
                 <i data-lucide="file-search" class="library-placeholder__icon"></i>
                 <h2 class="library-placeholder__title">AWAITING DOSSIER SELECTION</h2>
                 <p class="library-placeholder__subtitle">SELECT AN ENTITY FOR THERMAL & BIOMETRIC PROFILING</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Terminal Timers View -->
+        <div data-hook="view-content" data-id="terminal-timers" class="view-panel d-none">
+          <div class="timers-panel">
+            <header class="panel__header">
+              <h2 class="panel__title">SYNCHRONIZED TIMERS</h2>
+              <p class="panel__subtitle">TRACK ENTITY HUNT GRACE PERIODS</p>
+            </header>
+
+            <div class="timers-dashboard">
+
+              <!-- Smudge Timer Module - Primary Focus -->
+              <div class="timer-core" id="smudge-timer-module">
+                <div class="timer-core__bg"></div>
+
+                <div class="timer-core__top">
+                  <div class="timer-core__title">
+                    <i data-lucide="flame"></i>
+                    INCENSE TIMER
+                  </div>
+                  <div class="timer-core__status" id="smudge-status">0s</div>
+                </div>
+
+                <div class="timer-core__center" style="position: relative;">
+                  <div class="timer-core__track timer-core__track--circular">
+                    <svg viewBox="0 0 200 200" class="timer-dial">
+                      <!-- Base track -->
+                      <circle cx="100" cy="100" r="85" class="timer-dial__bg"></circle>
+                      <!-- Progress track (length = 2 * PI * r = 534) -->
+                      <circle cx="100" cy="100" r="85" class="timer-dial__fill" id="smudge-fill" stroke-dasharray="534" stroke-dashoffset="534" transform="rotate(-90 100 100)"></circle>
+                      
+                      <!-- Demarcation markers (60, 90, 180) out of 180 (33%, 50%, 100%) -->
+                      <!-- 60s marker (120 degrees) -->
+                      <line x1="100" y1="5" x2="100" y2="25" class="timer-dial__marker" transform="rotate(120 100 100)"></line>
+                      <!-- 90s marker (180 degrees - BOTTOM) -->
+                      <line x1="100" y1="5" x2="100" y2="25" class="timer-dial__marker" transform="rotate(180 100 100)"></line>
+                      <!-- 180s marker (360 degrees - FINISH) -->
+                      <line x1="100" y1="3" x2="100" y2="23" class="timer-dial__marker" transform="rotate(0 100 100)" style="stroke: var(--triage-impossible-text); stroke-width: 2; opacity: 1;"></line>
+                    </svg>
+
+                    <!-- Markers Text overlay -->
+                    <div class="timer-dial__labels">
+                      <div class="timer-dial__label timer-dial__label--demon">60s<br>DEMON</div>
+                      <div class="timer-dial__label timer-dial__label--std">90s<br>STANDARD</div>
+                      <div class="timer-dial__label timer-dial__label--spirit">180s SPIRIT <span style="font-size: 8px; vertical-align: middle; opacity: 0.6;">[FINISH]</span></div>
+                    </div>
+
+                    <!-- Absolute centered readout -->
+                    <div class="timer-core__readout-wrapper">
+                      <div class="timer-core__readout" id="smudge-readout">00:00.00</div>
+                      <div class="timer-core__unit">MM:SS.ms</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="timer-core__actions">
+                  <button class="core-btn core-btn--play" id="smudge-start-btn">
+                    <i data-lucide="play"></i> INITIATE
+                  </button>
+                  <button class="core-btn core-btn--pause" id="smudge-pause-btn">
+                    <i data-lucide="pause"></i> PAUSE
+                  </button>
+                  <button class="core-btn core-btn--reset" id="smudge-reset-btn">
+                    <i data-lucide="rotate-ccw"></i> ABORT
+                  </button>
+                </div>
+              </div>
+
+              <!-- Column 2: Active Timers -->
+              <div class="active-timers">
+                <div class="ref-module active-timer" id="cooldown-timer-module">
+                  <div class="ref-module__header">HUNT COOLDOWN</div>
+                  <div class="active-timer__track">
+                    <div class="active-timer__fill" id="cooldown-fill"></div>
+                  </div>
+                  <div class="active-timer__row">
+                    <div class="active-timer__readout" id="cooldown-readout">00:25.00</div>
+                    <button class="btn-active-timer" id="cooldown-btn">START / RESET</button>
+                  </div>
+                </div>
+
+                <div class="ref-module">
+                  <div class="ref-module__header">GHOST HUNT DURATION</div>
+                  <table class="ref-table">
+                    <thead>
+                      <tr>
+                        <th>DIFFICULTY</th>
+                        <th>SML</th>
+                        <th>MED</th>
+                        <th>LRG</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>AMATEUR</td>
+                        <td>15s</td>
+                        <td>30s</td>
+                        <td>40s</td>
+                      </tr>
+                      <tr>
+                        <td>INTERM.</td>
+                        <td>20s</td>
+                        <td>40s</td>
+                        <td>50s</td>
+                      </tr>
+                      <tr>
+                        <td>PROFESSIONAL</td>
+                        <td>30s</td>
+                        <td>40s</td>
+                        <td>50s</td>
+                      </tr>
+                      <tr>
+                        <td>NIGHTMARE+</td>
+                        <td>40s</td>
+                        <td>50s</td>
+                        <td>60s</td>
+                      </tr>
+                      <tr style="background: rgba(244, 63, 94, 0.05);">
+                        <td style="white-space: normal; line-height: 1.2; padding-top: 10px; padding-bottom: 10px;">
+                          CURSED MODIFIER
+                          <div style="font-size: 9px; opacity: 0.7; text-transform: none; margin-top: 2px;">(+) Permanent base increase.</div>
+                        </td>
+                        <td colspan="3" class="text-fatal" style="text-align: right; vertical-align: middle; font-size: 16px;">+20s</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="ref-module active-timer active-timer--static">
+                  <div class="ref-module__header">CRUCIFIX PROTECTION RANGE</div>
+                  <table class="ref-table">
+                    <thead>
+                      <tr>
+                        <th>TIER</th>
+                        <th>STANDARD</th>
+                        <th>DEMON</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>TIER I</td>
+                        <td>3m</td>
+                        <td class="text-demon">4.5m</td>
+                      </tr>
+                      <tr>
+                        <td>TIER II</td>
+                        <td>4m</td>
+                        <td class="text-demon">6m</td>
+                      </tr>
+                      <tr>
+                        <td>TIER III</td>
+                        <td>5m</td>
+                        <td class="text-demon">7.5m</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                
+                <div class="global-actions">
+                  <button class="btn-global btn-global--start" id="global-start-btn">START ALL ACTIVE TIMERS</button>
+                  <button class="btn-global btn-global--stop" id="global-stop-btn">STOP ALL HUNTS</button>
+                </div>
+              </div>
+
+              <!-- Column 3: Interactive Grid & Graph -->
+              <div class="smart-system">
+                <div class="ref-module">
+                  <div class="ref-module__header" style="justify-content: space-between;">HUNT THRESHOLD <span class="badge">SMART TABLE</span></div>
+                  <div class="sanity-controls">
+                    <div class="sanity-label">PLAYER SANITY (CURRENT: <span id="sanity-val" class="text-highlight">100</span>%)</div>
+                    <input type="range" id="sanity-slider" min="0" max="100" value="100" step="1" class="sanity-slider">
+                  </div>
+                  <!-- Grid for ghosts -->
+                  <div class="ghost-threshold-grid" id="ghost-grid">
+                    <!-- Populated via JS -->
+                  </div>
+                </div>
+
+                <div class="ref-module">
+                  <div class="ref-module__header">SPEED COMPARISON</div>
+                  <div class="speed-graph">
+                    <svg viewBox="0 0 300 130" class="graph-svg">
+                      <!-- Grid Lines (Y) -->
+                      <line x1="30" y1="110" x2="280" y2="110" class="graph-line"/> <!-- 0.5 -->
+                      <line x1="30" y1="92" x2="280" y2="92" class="graph-line" style="opacity: 0.1;"/> <!-- 1.0 -->
+                      <line x1="30" y1="74" x2="280" y2="74" class="graph-line" style="opacity: 0.1;"/> <!-- 1.5 -->
+                      <line x1="30" y1="56" x2="280" y2="56" class="graph-line" style="opacity: 0.1;"/> <!-- 2.0 -->
+                      <line x1="30" y1="38" x2="280" y2="38" class="graph-line" style="opacity: 0.1;"/> <!-- 2.5 -->
+                      <line x1="30" y1="20" x2="280" y2="20" class="graph-line"/> <!-- 3.0 -->
+
+                      <!-- Player Baselines -->
+                      <line x1="30" y1="70.4" x2="280" y2="70.4" stroke="var(--text-muted)" stroke-width="1" stroke-dasharray="2 2" opacity="0.4"/>
+                      <text x="32" y="67" class="graph-text" style="font-size: 6px; opacity: 0.5;">PLAYER WALK (1.6m/s)</text>
+                      
+                      <line x1="30" y1="48.8" x2="280" y2="48.8" stroke="var(--text-muted)" stroke-width="1" stroke-dasharray="2 2" opacity="0.4"/>
+                      <text x="32" y="45" class="graph-text" style="font-size: 6px; opacity: 0.5;">PLAYER SPRINT (2.2m/s)</text>
+
+                      <!-- Y-Axis Labels -->
+                      <text x="25" y="113" class="graph-text" text-anchor="end">0.5</text>
+                      <text x="25" y="77" class="graph-text" text-anchor="end">1.5</text>
+                      <text x="25" y="41" class="graph-text" text-anchor="end">2.5</text>
+                      <text x="25" y="23" class="graph-text" text-anchor="end">3.0</text>
+                      
+                      <!-- Standard Ghost LOS Arc (1.7 -> 2.8) -->
+                      <path d="M 30 66.8 C 70 65, 150 50, 240 27.2 L 280 27.2" fill="none" class="graph-path graph-path--pri" stroke-width="1.5"/>
+                      <text x="220" y="38" class="graph-text highlight-pri" style="font-weight: 700;">GHOST (LOS ACCEL)</text>
+
+                      <!-- Fast Ghost Level -->
+                      <line x1="30" y1="20" x2="280" y2="20" class="graph-path graph-path--sec" stroke-width="1.5" stroke-opacity="0.8"/>
+                      <text x="280" y="14" class="graph-text highlight-sec" text-anchor="end" style="font-weight: 700;">FAST PROFILE (REVENANT/RAIJU)</text>
+
+                      <!-- X-Axis Labels -->
+                      <text x="30" y="125" class="graph-text" text-anchor="start">0s</text>
+                      <text x="155" y="125" class="graph-text" text-anchor="middle" style="letter-spacing: 0.1em; opacity: 0.6;">PURSUIT DURATION (SECONDS)</text>
+                      <text x="280" y="125" class="graph-text" text-anchor="end">15s+</text>
+                    </svg>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

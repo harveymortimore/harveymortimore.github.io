@@ -6,9 +6,9 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  /* margin: auto on .landing__content handles centering while respecting overflow */
   overflow-x: hidden;
-  overflow-y: auto; /* Allow scrolling on smaller viewports */
+  overflow-y: auto;
   transition: opacity 0.8s ease, visibility 0.8s ease;
   scrollbar-width: none;
 }
@@ -218,9 +218,10 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 48px;
+  gap: 32px; /* Reduced from 48px */
   width: 100%;
-  padding: 80px 20px;
+  padding: 60px 20px; /* Reduced from 80px */
+  margin: auto 0; /* Robust vertical centering */
   box-sizing: border-box;
 }
 
@@ -1093,13 +1094,14 @@
 @media (min-width: 1920px) {
   .landing__dots-console {
     width: 680px;
-    height: 500px;
+    height: 400px; /* Further reduced from 460px to ensure fit on 1080p browser viewports */
   }
   .landing__boot {
     max-width: 580px;
   }
   .landing__content {
-    gap: 56px;
+    gap: 32px; /* Reduced from 48px */
+    padding: 60px 20px;
   }
 }
 
