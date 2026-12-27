@@ -1,157 +1,182 @@
-import { h, $ } from "../../assets/js/dom.js";
+import { h, $, plural, stillness } from "../../assets/js/dom.js";
 import { icon } from "../../assets/js/icons.js";
+import { stack, trade, useItems, nameOf, turnSlots } from "./trade.js";
 
-const LEVELS = ["Novice", "Apprentice", "Journeyman", "Expert", "Master"];
-const EDITIONS = { java: "Java", bedrock: "Bedrock" };
+const get = (file) => fetch(`data/${file}`).then((r) => r.json());
+const [editions, items] = await Promise.all([get("versions.json"), get("items.json")]);
+useItems(items);
 
-const data = await fetch("trades.json").then((r) => r.json());
-let villagers = {};
+const CHANGES = "What changed";
+const NOTES = {
+  mcmeta: "Read from the data files inside the game.",
+  jar: "Read from the game’s own code.",
+  samples: "Read from the behaviour pack Mojang publishes.",
+  packs: "Read from a copy of that version’s behaviour pack.",
+  first: "Read from the 1.12 behaviour pack, the first one published with levels in it. Levels arrived in 1.11.",
+};
+const loaded = new Map();
+const shown = { edition: null, version: null, villager: null, data: null, changed: new Map() };
 
-const itemImage = (name) =>
-  h("img", { class: "item", src: `items/${name.toLowerCase().replaceAll(" ", "_")}.png`, alt: "", width: 32, height: 32, loading: "lazy" });
+const label = ({ from, to, experiment }) => experiment ?? (to === from ? from : to ? `${from} to ${to}` : from);
+const slug = (name) => name.toLowerCase().replaceAll(" ", "-");
+const pictureOf = (folder, name) => `${folder}/${name.toLowerCase().replaceAll(" ", "_")}.png`;
 
-const quantity = (q) => q.replace("-", " to ");
+/* ---------- One villager ---------- */
 
-function stack(name, amount) {
-  return h("span", { class: "stack" }, itemImage(name), h("span", {}, h("b", {}, quantity(amount)), " ", name));
-}
-
-function note(text) {
-  if (!text || text === "This item is enchanted.") return null;
-  const [intro, ...items] = text.split("\n- ");
-  if (!items.length && text.length < 60) return h("span", { class: "note" }, text);
+function heading(villager) {
+  const { name, station } = villager;
+  const about = name === "Wandering trader" ? "Turns up near players and stays for up to 40 minutes" : station ? `Works at a ${station.toLowerCase()}` : "Has no workstation in this version";
+  const total = villager.tiers.flatMap((t) => t.groups).reduce((n, g) => n + g.from, 0);
   return h(
-    "details",
-    { class: "note" },
-    h("summary", {}, items.length ? "Which arrows?" : "How is the price set?"),
-    h("p", {}, items.length ? `${intro} ${items.map((i) => i.replace("Arrow of ", "")).join(", ")}.` : text),
+    "header",
+    { class: "villager" },
+    h("div", { class: "stage", "aria-hidden": true }, h("img", { class: "portrait", src: pictureOf("villagers", name), alt: "" }), station && h("img", { class: "station", src: pictureOf("workstations", station), alt: "" })),
+    h("div", {}, h("h2", {}, name), h("p", {}, about), h("p", { class: "quiet" }, `${plural(total, "possible trade")} in ${shown.edition.name} ${label(shown.version)}`)),
   );
 }
 
-function tradeRow(trade, villager) {
+function offer(group) {
+  if (group.chance) return "";
+  if (group.pick >= group.from) return ["Always on offer", "Both are on offer"][group.from - 1] ?? `All ${group.from} are on offer`;
+  return `Offers ${group.pick} of these ${group.from} at random`;
+}
+
+// Everything that is certain to be on offer goes in one list.
+function offers(groups) {
+  const certain = groups.filter((g) => g.pick >= g.from && !g.chance);
+  if (certain.length < 2) return groups;
+  const count = certain.reduce((n, g) => n + g.from, 0);
+  return [{ pick: count, from: count, trades: certain.flatMap((g) => g.trades) }, ...groups.filter((g) => !certain.includes(g))];
+}
+
+const tierNote = (tier, era) => (tier.needs ? `Reached at ${tier.needs} villager XP` : era === "tiers" && tier.name !== "Tier 1" ? "Unlocked by trading" : "");
+
+function section(tier, i) {
   return h(
-    "tr",
-    {},
-    villager &&
-      h("td", { class: "who" }, h("button", { type: "button", class: "who-link", onclick: () => choose(villager.name) }, villager.name), h("span", { class: "note" }, villager.level)),
-    h("td", { class: "wants" }, trade["Item Wanted"].map((i) => stack(i.name, i.quantity))),
-    h("td", { class: "arrow" }, icon("arrow", 18)),
-    h(
-      "td",
-      { class: "gives" },
-      stack(trade["Item Given"], trade.Quantity),
-      trade.Enchanted && h("span", { class: "enchanted" }, "Enchanted"),
-      note(trade.Tooltip),
-    ),
-    h("td", { class: "number", "data-label": "Stock" }, trade["Trades Until Disabled"]),
-    h("td", { class: "number", "data-label": "XP" }, trade["Villager XP"]),
-    h("td", { class: "number", "data-label": "Price change" }, trade["Price Multiplier"]),
+    "section",
+    { class: "level", style: { "--i": i } },
+    h("h3", {}, h("i", { class: "gem", "data-level": tier.name }), tier.name, h("span", { class: "quiet" }, tierNote(tier, shown.version.era))),
+    offers(tier.groups).map((group) => [
+      h("p", { class: "offer" }, offer(group)),
+      h("ul", { class: "trades" }, group.trades.map((t, n) => trade(t, { place: n, change: shown.changed.get(JSON.stringify({ tier: tier.name, ...t })), since: shown.version.from }))),
+    ]),
   );
 }
 
-function tradeTable(caption, rows, withVillager) {
-  const column = (text, props) => h("th", { scope: "col", ...props }, text);
-  return h(
-    "table",
-    { class: "trades" },
-    h("caption", { class: "visually-hidden" }, caption),
-    h(
-      "thead",
-      {},
-      h(
-        "tr",
-        {},
-        withVillager && column("Villager"),
-        column("You give"),
-        h("td", {}),
-        column("You get"),
-        column("Stock", { class: "number", title: "Trades before the villager has to restock" }),
-        column("XP", { class: "number", title: "Experience the villager gains from each trade" }),
-        column("Price change", { class: "number", title: "How strongly demand and reputation move the price" }),
-      ),
-    ),
-    h("tbody", {}, rows),
-  );
+function showVillager(villager) {
+  $("#result").replaceChildren(heading(villager), ...villager.tiers.map(section), h("p", { class: "source" }, NOTES[shown.version.source] ?? ""));
 }
 
-function showVillager(name) {
-  const v = villagers[name];
-  const [station, stationImage] = v["job-block"];
-  $("#result").replaceChildren(
-    h(
-      "div",
-      { class: "villager" },
-      h("img", { src: v.image, alt: "", class: "portrait" }),
-      h("div", {}, h("h2", {}, name), h("p", { class: "station" }, h("img", { src: stationImage, alt: "", width: 24, height: 24 }), `Works at a ${station.toLowerCase()}`)),
-    ),
-    ...LEVELS.filter((level) => v[level]).map((level) =>
-      h(
-        "section",
-        { class: "level" },
-        h("h3", {}, h("i", { class: "badge", "data-level": level }), level),
-        tradeTable(`${name}, ${level.toLowerCase()} trades`, v[level].map((t) => tradeRow(t))),
-      ),
-    ),
-  );
-}
+/* ---------- Search ---------- */
 
 function showSearch(term) {
-  const has = (name) => name.toLowerCase().includes(term);
-  const all = Object.entries(villagers).flatMap(([name, v]) =>
-    LEVELS.flatMap((level) => (v[level] ?? []).map((trade) => ({ trade, villager: { name, level } }))),
-  );
-  const sells = all.filter(({ trade }) => has(trade["Item Given"]));
-  const buys = all.filter(({ trade }) => trade["Item Wanted"].some((i) => has(i.name)));
-  const group = (title, list) =>
-    list.length > 0 &&
-    h("section", { class: "level" }, h("h3", {}, `${title} (${list.length})`), tradeTable(title, list.map((x) => tradeRow(x.trade, x.villager)), true));
-
+  const has = (s) => (s.options ?? [s]).some((o) => nameOf(o.item).toLowerCase().includes(term));
+  const all = shown.data.villagers.flatMap((v) => v.tiers.flatMap((tier) => tier.groups.flatMap((g) => g.trades.map((t) => ({ trade: t, who: v.name, tier: tier.name })))));
+  const list = (title, found) =>
+    found.length > 0 &&
+    h(
+      "section",
+      { class: "level" },
+      h("h3", {}, title, h("span", { class: "quiet" }, plural(found.length, "trade"))),
+      h("ul", { class: "trades" }, found.map((x, n) => trade(x.trade, { place: n, who: x.who, tier: x.tier, choose: () => choose(x.who) }))),
+    );
+  const sells = all.filter((x) => has(x.trade.give));
+  const buys = all.filter((x) => x.trade.want.some(has));
   $("#result").replaceChildren(
     ...[
-      h("h2", {}, sells.length + buys.length ? `Trades with “${term}”` : `No villager trades “${term}”`),
-      group("Villagers selling it", sells),
-      group("Villagers buying it", buys),
+      h("h2", { class: "found" }, sells.length + buys.length ? `Trades with “${term}”` : `Nobody trades “${term}” in ${shown.edition.name} ${label(shown.version)}`),
+      list("You get it from", sells),
+      list("You can sell it to", buys),
     ].filter(Boolean),
   );
 }
 
-let chosen = null;
-function choose(name) {
-  chosen = name;
-  $("#search").value = "";
-  history.replaceState(null, "", `#${name.toLowerCase()}`);
-  draw();
+/* ---------- What changed ---------- */
+
+function showChanges() {
+  const { changes } = shown.data;
+  const people = Map.groupBy(changes, (c) => c.who);
+  const real = shown.edition.versions.filter((v) => !v.experiment);
+  const before = shown.version.experiment ? real[0] : real[real.indexOf(shown.version) + 1];
+  const row = ({ was, now }, n) =>
+    h(
+      "li",
+      { class: "change", style: { "--n": Math.min(n, 12) } },
+      h("span", { class: "kind", "data-kind": was && now ? "changed" : now ? "new" : "gone" }, was && now ? "Changed" : now ? "New" : "Removed"),
+      h("ul", {}, was && trade(was, { tier: was.tier, old: true }), now && trade(now, { tier: now.tier })),
+    );
+  $("#result").replaceChildren(
+    h("h2", { class: "found" }, shown.version.experiment ? `What ${label(shown.version)} changes` : `What changed in ${shown.edition.name} ${shown.version.from}`),
+    h("p", { class: "quiet" }, changes.length ? `${plural(changes.length, "difference")} from ${label(before)}.` : `The trades are the same as in ${label(before)}. Only the odds of seeing each one moved.`),
+    ...[...people].map(([who, list], i) => h("section", { class: "level", style: { "--i": i } }, h("h3", {}, who, h("span", { class: "quiet" }, plural(list.length, "change"))), h("ul", { class: "changes" }, list.map(row)))),
+  );
 }
+
+/* ---------- Choosing ---------- */
 
 function draw() {
   const term = $("#search").value.trim().toLowerCase();
-  for (const b of $("#villagers").querySelectorAll("button")) b.setAttribute("aria-pressed", !term && b.dataset.name === chosen);
+  for (const b of $("#villagers").querySelectorAll("button")) b.setAttribute("aria-pressed", !term && b.dataset.name === shown.villager);
   if (term) showSearch(term);
-  else showVillager(chosen);
+  else if (shown.villager === CHANGES) showChanges();
+  else showVillager(shown.data.villagers.find((v) => v.name === shown.villager));
+  history.replaceState(null, "", `#${shown.edition.id}/${shown.version.file.replace(`${shown.edition.id}-`, "")}/${slug(shown.villager)}`);
+  turnSlots($("#result"));
 }
 
-function load(edition, version) {
-  villagers = data[edition][version];
-  const names = Object.keys(villagers);
-  chosen = names.find((n) => n.toLowerCase() === location.hash.slice(1)) ?? names[0];
+function choose(name) {
+  shown.villager = name;
+  $("#search").value = "";
+  draw();
+  if (matchMedia("(max-width: 1100px)").matches) $("#result").scrollIntoView({ behavior: stillness.matches ? "auto" : "smooth", block: "start" });
+}
+
+function listVillagers() {
+  const button = (name, picture, extra) =>
+    h("li", {}, h("button", { type: "button", "data-name": name, onclick: () => choose(name) }, picture, h("span", {}, name), extra));
   $("#villagers").replaceChildren(
-    ...names.map((name) =>
-      h("li", {}, h("button", { type: "button", "data-name": name, onclick: () => choose(name) }, h("img", { src: villagers[name]["job-block"][1], alt: "", width: 28, height: 28 }), name)),
+    ...shown.data.villagers.map(({ name, station }) =>
+      button(name, h("img", { src: station ? pictureOf("workstations", station) : pictureOf("villagers", name), alt: "" }), [...shown.changed.values()].length > 0 && shown.data.changes.some((c) => c.who === name) && h("i", { class: "dot", title: "Changed in this version" })),
+    ),
+    ...(shown.data.changes ? [button(CHANGES, icon("activity"), h("span", { class: "count" }, String(shown.data.changes.length)))] : []),
+  );
+}
+
+async function open(edition, version, villager) {
+  const file = `${version.file}.json`;
+  if (!loaded.has(file)) loaded.set(file, get(file));
+  const data = await loaded.get(file);
+  const changed = new Map((data.changes ?? []).filter((c) => c.now).map((c) => [JSON.stringify(c.now), c]));
+  const names = [...data.villagers.map((v) => v.name), ...(data.changes ? [CHANGES] : [])];
+  Object.assign(shown, { edition, version, data, changed, villager: names.find((n) => slug(n) === slug(villager ?? "")) ?? names[0] });
+  for (const b of $("#editions").children) b.setAttribute("aria-pressed", b.dataset.id === edition.id);
+  $("#versions").replaceChildren(
+    ...edition.versions.map((v, i) =>
+      h(
+        "button",
+        { type: "button", "aria-pressed": v === version, "data-experiment": Boolean(v.experiment), onclick: () => open(edition, v, shown.villager) },
+        h("b", {}, label(v)),
+        h("small", {}, v.experiment ? "Experiment" : i === 0 ? "Latest" : plural(v.trades, "trade")),
+      ),
     ),
   );
+  const strip = $("#versions");
+  const chosen = strip.querySelector('[aria-pressed="true"]');
+  strip.scrollTo({ left: chosen.offsetLeft - strip.offsetLeft - (strip.clientWidth - chosen.clientWidth) / 2 });
+  listVillagers();
   draw();
 }
 
-// Versions with no trades recorded yet are listed but can't be chosen.
-const version = $("#version");
-for (const [edition, versions] of Object.entries(data)) {
-  for (const [name, trades] of Object.entries(versions)) {
-    const empty = Object.keys(trades).length === 0;
-    version.append(h("option", { value: `${edition}|${name}`, disabled: empty }, `${EDITIONS[edition]} ${name.replace(/-$/, " and earlier").replace(/(\d)-(\d)/, "$1 to $2")}${empty ? " (not added yet)" : ""}`));
-  }
+const latest = (edition) => edition.versions.find((v) => !v.experiment);
+
+function fromAddress() {
+  const [id, version, villager] = decodeURIComponent(location.hash.slice(1)).split("/");
+  const edition = editions.find((e) => e.id === id) ?? editions[0];
+  return open(edition, edition.versions.find((v) => v.file === `${edition.id}-${version}`) ?? latest(edition), villager);
 }
-version.addEventListener("change", () => load(...version.value.split("|")));
-$("#search").addEventListener("input", draw);
+
+$("#editions").append(...editions.map((e) => h("button", { type: "button", "data-id": e.id, onclick: () => open(e, latest(e), shown.villager) }, e.name)));
 $(".search").prepend(icon("search"));
-addEventListener("hashchange", () => load(...version.value.split("|")));
-load(...version.value.split("|"));
+$("#search").addEventListener("input", draw);
+addEventListener("hashchange", fromAddress);
+await fromAddress();

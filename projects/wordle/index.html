@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Wordle helper | Harvey Mortimore</title>
-  <meta name="description" content="Find the words that still fit your Wordle guesses.">
+  <title>Wordle | Harvey Mortimore</title>
+  <meta name="description" content="A playable Wordle with a new word every day, and a helper that works out which words still fit.">
   <script src="../../assets/js/theme.js"></script>
   <link rel="stylesheet" href="../../assets/css/tokens.css">
   <link rel="stylesheet" href="../../assets/css/base.css">
@@ -17,25 +17,59 @@
 <div class="side"><header id="sidebar"></header></div>
 <main class="main"><div class="page">
 <header class="heading" id="heading"></header>
-<div class="game">
-  <section class="play" aria-label="Your guesses">
-    <div id="board"></div>
-    <p id="hint">Click a letter to change its colour.</p>
-    <p id="message" role="status"></p>
+<div class="tabs" role="tablist" aria-label="What to do">
+  <button type="button" role="tab" id="tab-play" aria-controls="play">Play</button>
+  <button type="button" role="tab" id="tab-solve" aria-controls="solve">Get help with a Wordle</button>
+</div>
+
+<section class="game" id="play" role="tabpanel" aria-labelledby="tab-play">
+  <div class="table">
+    <div class="game-top">
+      <h2 id="which"></h2>
+      <button type="button" class="button button-plain" id="switch"></button>
+    </div>
+    <p class="toast" id="play-toast" role="status"></p>
+    <div id="play-board"></div>
+    <div class="keyboard" id="play-keys"></div>
+  </div>
+  <div class="side-notes">
+    <section class="panel" id="result" hidden></section>
+    <section class="panel">
+      <div class="panel-head"><h3>Words left</h3><button type="button" class="button button-quiet" id="hint">Give me a hint</button></div>
+      <p class="big-count"><b id="left"></b> <span id="left-note"></span></p>
+      <ol class="funnel" id="funnel"></ol>
+      <div id="hints" hidden></div>
+    </section>
+    <section class="panel">
+      <h3>Your record</h3>
+      <dl class="record" id="record"></dl>
+      <ol class="spread" id="spread" aria-label="Games won by number of guesses"></ol>
+      <label class="switch"><input type="checkbox" id="hard"> <span><b>Hard mode</b> Every clue has to be used in the next guess</span></label>
+    </section>
+  </div>
+</section>
+
+<section class="game" id="solve" role="tabpanel" aria-labelledby="tab-solve" hidden>
+  <div class="table">
+    <p class="help">Type the word you played, then click each letter until it matches the colour you were given.</p>
+    <p class="toast" id="solve-toast" role="status"></p>
+    <div id="solve-board"></div>
     <div class="game-actions">
-      <button type="button" class="button" id="submit">Submit</button>
+      <button type="button" class="button" id="enter">Enter guess</button>
       <button type="button" class="button button-plain" id="undo">Undo</button>
       <button type="button" class="button button-plain" id="restart">Restart</button>
     </div>
-    <div id="keyboard"></div>
-  </section>
-  <section aria-label="Words that fit">
-    <h2 id="count" aria-live="polite"></h2>
-    <p id="advice"></p>
-    <ul id="words"></ul>
-    <p id="more"></p>
-  </section>
-</div>
+    <div class="keyboard" id="solve-keys"></div>
+  </div>
+  <div class="side-notes">
+    <section class="panel" aria-live="polite">
+      <h3 id="count"></h3>
+      <p id="advice"></p>
+      <ul class="words" id="words"></ul>
+      <p id="more"></p>
+    </section>
+  </div>
+</section>
 </div></main>
 </div>
 <script type="module" src="../../assets/js/shell.js"></script>

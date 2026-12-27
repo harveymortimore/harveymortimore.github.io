@@ -26,10 +26,10 @@ export const projects = [
     id: "minecraft-trades",
     name: "Minecraft trading guide",
     icon: "pickaxe",
-    summary: "Every trade each villager offers, with prices, stock and experience.",
+    summary: "Every villager trade in Java and Bedrock, version by version.",
     about: [
       "Villagers in Minecraft trade according to their profession, which is set by the workstation they stand at. They unlock better trades as they level up from novice to master.",
-      "The guide covers Java Edition 1.14 and later. Search for an item to find every villager that buys or sells it.",
+      "Mojang has no trading API, so a script reads the trades out of the game’s own files, merges the versions that match, and works out what changed between the ones that don’t.",
     ],
   },
   {
@@ -44,12 +44,13 @@ export const projects = [
   },
   {
     id: "wordle",
-    name: "Wordle helper",
+    name: "Wordle",
     icon: "grid",
-    summary: "Enter your guesses and their colours to see which words still fit.",
+    summary: "A new word every day, and help for when you’re stuck.",
     about: [
-      "Type the word you guessed, then click each letter until it matches the colour Wordle gave you. The helper removes every word that could not have produced that result.",
-      "Suggestions are ranked by how common their letters are among the words that remain, so a good guess tends to rule out more of them.",
+      "The game picks one of 1,400 everyday words a day and keeps your streak in this browser. Practice words are unlimited. Every guess shows how many words are still possible.",
+      "The helper works on any Wordle. Enter a guess and its colours, and it removes every word that could not have given that result.",
+      "Suggestions are ranked by trying each word against every other one that still fits. The best guess is the one that leaves the fewest words behind on average.",
     ],
   },
 ];

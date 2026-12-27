@@ -8,6 +8,7 @@
   font-weight: 550; font-size: 15px; text-decoration: none; transition: background 0.15s, border-color 0.15s;
 }
 .button:hover:not(:disabled) { background: color-mix(in srgb, var(--field) 86%, #000); }
+.button svg { flex: none; }
 .button-plain { background: var(--raised); border-color: var(--line-strong); color: var(--ink); }
 .button-plain:hover:not(:disabled) { background: var(--panel); }
 .button-quiet { background: none; color: var(--accent); padding-inline: 12px; }
