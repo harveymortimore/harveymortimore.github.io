@@ -1,0 +1,42 @@
+/* Every colour, size and font on the site comes from here. */
+@font-face {
+  font-family: "Geist";
+  src: url("../fonts/geist.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+
+  --bg: light-dark(#ffffff, #151817);
+  --panel: light-dark(#f4f5f3, #1c201e);
+  --raised: light-dark(#ffffff, #262b29);
+  --line: light-dark(#dcdfda, #353b38);
+  --line-strong: light-dark(#8b928d, #727b76);
+  --ink: light-dark(#1a1d1c, #eef0ee);
+  --muted: light-dark(#575e5a, #a7aeaa);
+
+  --good: light-dark(#2f6b2a, #93cf8b);
+  --bad: light-dark(#a32e2e, #f0938d);
+
+  /* The project colour. --field sits behind white text, --accent is for text and lines. */
+  --field: light-dark(#2b302e, #3d4441);
+  --accent: light-dark(#2b302e, #dfe3e0);
+  --tint: color-mix(in srgb, var(--accent) 10%, var(--bg));
+
+  --font: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius: 10px;
+  --radius-small: 6px;
+  --side: 276px;
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+[data-project] { --tint: color-mix(in srgb, var(--accent) 12%, var(--bg)); }
+[data-project="phasmophobia"] { --field: #3f527f; --accent: light-dark(#3f527f, #a9bcec); }
+[data-project="fourier"] { --field: #17696f; --accent: light-dark(#17696f, #74c8ce); }
+[data-project="minecraft-trades"] { --field: #46702f; --accent: light-dark(#406a2a, #9dca82); }
+[data-project="buckshot-roulette"] { --field: #9a3b38; --accent: light-dark(#9a3b38, #ee9a92); }
+[data-project="wordle"] { --field: #85600f; --accent: light-dark(#7a570b, #dfb95e); }

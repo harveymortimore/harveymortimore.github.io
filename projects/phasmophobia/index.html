@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phasmophobia toolkit | Harvey Mortimore</title>
+  <meta name="description" content="Mark evidence to narrow down the ghost in Phasmophobia, with hunt timers and reference data.">
+  <script src="../../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/shell.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-root="../../" data-project="phasmophobia">
+<div class="layout">
+<div class="side"><header id="sidebar"></header></div>
+<main class="main"><div class="page">
+<header class="heading" id="heading"></header>
+<div class="tabs" role="tablist" aria-label="Sections">
+  <button type="button" role="tab" id="tab-investigate" aria-controls="investigate">Investigate</button>
+  <button type="button" role="tab" id="tab-timers" aria-controls="timers">Timers</button>
+  <button type="button" role="tab" id="tab-hunts" aria-controls="hunts">Hunt data</button>
+</div>
+
+<section id="investigate" role="tabpanel" aria-labelledby="tab-investigate">
+  <div class="investigate">
+    <div class="panel evidence-panel">
+      <h2>Evidence</h2>
+      <ul id="evidence"></ul>
+      <button type="button" class="button button-plain" id="reset">Start a new investigation</button>
+    </div>
+    <div>
+      <div class="panel-head">
+        <h2 id="count" aria-live="polite"></h2>
+        <div class="search">
+          <label class="visually-hidden" for="ghost-search">Find a ghost</label>
+          <input class="input" id="ghost-search" type="search" placeholder="Find a ghost" autocomplete="off">
+        </div>
+      </div>
+      <ul id="ghosts"></ul>
+      <p id="none" hidden></p>
+      <div id="out" hidden>
+        <h3 id="out-title"></h3>
+        <ul id="out-list"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="timers" role="tabpanel" aria-labelledby="tab-timers" hidden>
+  <div class="columns">
+    <div class="panel timer" id="incense">
+      <h2>Incense</h2>
+      <p class="time">0:00.0</p>
+      <p class="status" aria-live="polite"></p>
+      <div class="track"><div class="fill"></div><i class="tick" style="left: 33.33%"></i><i class="tick" style="left: 50%"></i></div>
+      <div class="tick-labels">
+        <span style="right: 68%; text-align: end"><b>1:00</b> Demon</span>
+        <span style="left: 50%"><b>1:30</b> Most</span>
+        <span style="right: 0; text-align: end"><b>3:00</b> Spirit</span>
+      </div>
+      <div class="timer-actions">
+        <button type="button" class="button start">Start</button>
+        <button type="button" class="button button-plain reset">Reset</button>
+      </div>
+    </div>
+    <div class="panel timer" id="cooldown">
+      <h2>Hunt cooldown</h2>
+      <p class="time">0:00.0</p>
+      <p class="status" aria-live="polite"></p>
+      <div class="track"><div class="fill"></div></div>
+      <div class="tick-labels"><span style="right: 0; text-align: end"><b>0:25</b> Can hunt again</span></div>
+      <div class="timer-actions">
+        <button type="button" class="button start">Start</button>
+        <button type="button" class="button button-plain reset">Reset</button>
+      </div>
+    </div>
+  </div>
+  <div class="both">
+    <button type="button" class="button button-plain" id="start-all">Start both</button>
+    <button type="button" class="button button-plain" id="reset-all">Reset both</button>
+  </div>
+  <div class="columns">
+    <div class="panel">
+      <h2>Hunt length by map size</h2>
+      <table>
+        <thead><tr><th scope="col">Difficulty</th><th scope="col">Small</th><th scope="col">Medium</th><th scope="col">Large</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Amateur</th><td>15s</td><td>30s</td><td>40s</td></tr>
+          <tr><th scope="row">Intermediate</th><td>20s</td><td>40s</td><td>50s</td></tr>
+          <tr><th scope="row">Professional</th><td>30s</td><td>40s</td><td>50s</td></tr>
+          <tr><th scope="row">Nightmare and up</th><td>40s</td><td>50s</td><td>60s</td></tr>
+        </tbody>
+      </table>
+      <p class="small muted">A cursed hunt adds 20 seconds to every hunt after it.</p>
+    </div>
+    <div class="panel">
+      <h2>Crucifix range</h2>
+      <table>
+        <thead><tr><th scope="col">Crucifix</th><th scope="col">Most ghosts</th><th scope="col">Demon</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Tier 1</th><td>3 m</td><td>4.5 m</td></tr>
+          <tr><th scope="row">Tier 2</th><td>4 m</td><td>6 m</td></tr>
+          <tr><th scope="row">Tier 3</th><td>5 m</td><td>7.5 m</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="hunts" role="tabpanel" aria-labelledby="tab-hunts" hidden>
+  <div class="columns">
+    <div class="panel">
+      <h2>Which ghosts can hunt</h2>
+      <div class="field" style="margin-top: 12px">
+        <div class="field-top"><label for="sanity">Average sanity</label><output id="sanity-value" for="sanity">50%</output></div>
+        <input class="range" id="sanity" type="range" min="0" max="100" value="60">
+      </div>
+      <p id="hunt-count" aria-live="polite"></p>
+      <ul id="hunters"></ul>
+    </div>
+    <div class="panel">
+      <h2>Ghost speed in metres a second</h2>
+      <p class="speed-key"><span>You walking, 1.6</span><span class="sprint">You sprinting, 2.2</span></p>
+      <ul id="speeds"></ul>
+    </div>
+  </div>
+  <p class="small muted" style="margin-top: 16px">The Mimic is left out because it copies the ghost it is imitating.</p>
+</section>
+</div></main>
+</div>
+<script type="module" src="../../assets/js/shell.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

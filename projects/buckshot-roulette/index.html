@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buckshot Roulette helper | Harvey Mortimore</title>
+  <meta name="description" content="Track the live and blank shells in a round of Buckshot Roulette.">
+  <script src="../../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/shell.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-root="../../" data-project="buckshot-roulette">
+<div class="layout">
+<div class="side"><header id="sidebar"></header></div>
+<main class="main"><div class="page">
+<header class="heading" id="heading"></header>
+<div class="table">
+  <section class="panel setup" aria-labelledby="setup-title">
+    <h2 id="setup-title">Shells loaded</h2>
+    <p class="small muted">Up to eight in all.</p>
+    <div id="steppers"></div>
+    <button type="button" class="button" id="load">Load the shotgun</button>
+  </section>
+
+  <section class="panel" aria-label="This round">
+    <p id="empty">Set the shells the game shows you, then load the shotgun.</p>
+    <div id="round" hidden>
+      <div class="panel-head">
+        <h2 id="left" aria-live="polite"></h2>
+        <button type="button" class="button button-plain" id="undo">Undo</button>
+      </div>
+      <ol id="shells"></ol>
+      <div id="odds">
+        <h3 class="visually-hidden">Next shell</h3>
+        <div class="odds-figures"><span id="odds-live"></span><span id="odds-blank"></span></div>
+        <div class="odds-track" aria-hidden="true"><div id="odds-bar"></div></div>
+      </div>
+      <div id="actions"></div>
+      <div id="phone">
+        <p id="phone-hint" class="muted">Used the burner phone? Select a shell above to say what it is.</p>
+        <div id="phone-choice"><span id="phone-text"></span><span id="phone-buttons"></span></div>
+      </div>
+    </div>
+  </section>
+</div>
+</div></main>
+</div>
+<script type="module" src="../../assets/js/shell.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

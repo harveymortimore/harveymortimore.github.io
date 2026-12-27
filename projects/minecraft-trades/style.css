@@ -1,0 +1,65 @@
+.toolbar { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 12px; margin-bottom: 24px; }
+.guide { display: grid; grid-template-columns: 208px minmax(0, 1fr); gap: 36px; align-items: start; }
+#villagers { position: sticky; top: 24px; display: grid; gap: 2px; }
+#villagers button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 5px 12px; border: 0; border-radius: var(--radius-small); background: none; text-align: start; font-size: 15px; font-weight: 500; }
+#villagers button:hover { background: var(--panel); }
+#villagers button[aria-pressed="true"] { background: var(--field); color: #fff; }
+#villagers img, .station img, .item { image-rendering: pixelated; object-fit: contain; }
+#villagers img { width: 28px; height: 28px; }
+
+.villager { display: flex; align-items: center; gap: 20px; margin-bottom: 28px; }
+.villager h2 { font-size: 26px; }
+.portrait { width: 76px; height: 92px; padding: 8px; border-radius: var(--radius); background: var(--tint); object-fit: contain; }
+.station { display: flex; align-items: center; gap: 8px; margin-top: 6px; color: var(--muted); }
+.station img { width: 24px; height: 24px; }
+
+.level { margin-top: 28px; }
+.level h3 { display: flex; align-items: center; gap: 10px; }
+/* The gem each level wears on a villager's belt in the game. */
+.badge { width: 14px; height: 14px; border-radius: 3px; transform: rotate(45deg) scale(0.86); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.25); }
+.badge[data-level="Novice"] { background: #8d8d8d; }
+.badge[data-level="Apprentice"] { background: #e3ddd6; }
+.badge[data-level="Journeyman"] { background: #f2c230; }
+.badge[data-level="Expert"] { background: #2dbf5f; }
+.badge[data-level="Master"] { background: #5fd9d5; }
+
+.trades { margin-top: 8px; table-layout: fixed; }
+.trades th, .trades td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: middle; font-size: 15px; }
+.trades thead > tr > * { padding-block: 6px; font-size: 14px; }
+.trades thead td { width: 34px; }
+.trades .number { width: 64px; text-align: end; }
+.trades .number:last-child { width: 104px; padding-inline-end: 0; }
+.trades .arrow svg { color: var(--muted); }
+.stack { display: flex; align-items: center; gap: 10px; }
+.stack + .stack { margin-top: 6px; }
+.stack b { font-weight: 650; }
+.item { flex: none; width: 32px; height: 32px; }
+.note, .enchanted { display: block; margin: 2px 0 0 42px; font-size: 14px; color: var(--muted); }
+.who .note { margin-inline-start: 0; }
+.enchanted { color: light-dark(#7a3fa0, #cf9bec); }
+.note summary { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.note p { margin-top: 6px; }
+.who { width: 124px; }
+.who-link { padding: 0; border: 0; background: none; font-weight: 600; text-align: start; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 1100px) {
+  .guide { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  #villagers { position: static; grid-template-columns: repeat(auto-fill, minmax(152px, 1fr)); gap: 6px; }
+  #villagers button { border: 1px solid var(--line); }
+}
+@media (max-width: 680px) {
+  .toolbar { grid-template-columns: minmax(0, 1fr); }
+  #villagers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trades thead { display: none; }
+  .trades, .trades tbody { display: block; }
+  .trades tr { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px 6px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .trades td, .trades .number, .trades .number:last-child { width: auto; padding: 0; border: 0; text-align: start; }
+  .trades .who { grid-column: 1 / -1; display: flex; gap: 8px; align-items: baseline; }
+  .trades .wants { grid-column: span 5; }
+  .trades .arrow { grid-column: span 1; }
+  .trades .gives { grid-column: span 6; }
+  .trades .number, .trades .number:last-child { grid-column: span 3; font-size: 14px; }
+  .trades .number:last-child { grid-column: span 6; }
+  .trades .number::before { content: attr(data-label) " "; color: var(--muted); }
+  .note, .enchanted { margin-inline-start: 0; }
+}

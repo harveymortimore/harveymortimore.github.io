@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wordle helper | Harvey Mortimore</title>
+  <meta name="description" content="Find the words that still fit your Wordle guesses.">
+  <script src="../../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/shell.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-root="../../" data-project="wordle">
+<div class="layout">
+<div class="side"><header id="sidebar"></header></div>
+<main class="main"><div class="page">
+<header class="heading" id="heading"></header>
+<div class="game">
+  <section class="play" aria-label="Your guesses">
+    <div id="board"></div>
+    <p id="hint">Click a letter to change its colour.</p>
+    <p id="message" role="status"></p>
+    <div class="game-actions">
+      <button type="button" class="button" id="submit">Submit</button>
+      <button type="button" class="button button-plain" id="undo">Undo</button>
+      <button type="button" class="button button-plain" id="restart">Restart</button>
+    </div>
+    <div id="keyboard"></div>
+  </section>
+  <section aria-label="Words that fit">
+    <h2 id="count" aria-live="polite"></h2>
+    <p id="advice"></p>
+    <ul id="words"></ul>
+    <p id="more"></p>
+  </section>
+</div>
+</div></main>
+</div>
+<script type="module" src="../../assets/js/shell.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
