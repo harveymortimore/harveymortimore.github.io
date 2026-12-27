@@ -1,6 +1,7 @@
 import { h, $, plural, stillness } from "../../assets/js/dom.js";
 import { icon } from "../../assets/js/icons.js";
 import { stack, trade, useItems, nameOf, turnSlots } from "./trade.js";
+import { span, versionPicker } from "./versions.js";
 
 const get = (file) => fetch(`data/${file}`).then((r) => r.json());
 const [editions, items] = await Promise.all([get("versions.json"), get("items.json")]);
@@ -17,7 +18,6 @@ const NOTES = {
 const loaded = new Map();
 const shown = { edition: null, version: null, villager: null, data: null, changed: new Map() };
 
-const span = ({ from, to }) => (to && to !== from ? `${from} to ${to}` : from);
 const label = (version) => version.experiment ?? span(version);
 const slug = (name) => name.toLowerCase().replaceAll(" ", "-");
 const pictureOf = (folder, name) => `${folder}/${name.toLowerCase().replaceAll(" ", "_")}.png`;
@@ -122,6 +122,7 @@ function showChanges() {
 function draw() {
   const term = $("#search").value.trim().toLowerCase();
   for (const b of $("#villagers").querySelectorAll("button")) b.setAttribute("aria-pressed", !term && b.dataset.name === shown.villager);
+  $(".guide").dataset.searching = term !== "";
   if (term) showSearch(term);
   else if (shown.villager === CHANGES) showChanges();
   else showVillager(shown.data.villagers.find((v) => v.name === shown.villager));
@@ -129,11 +130,17 @@ function draw() {
   turnSlots($("#result"));
 }
 
+// After a choice, bring the trades back up if the page is scrolled past the top of them.
+function toTop() {
+  const result = $("#result");
+  if (matchMedia("(max-width: 1100px)").matches || result.getBoundingClientRect().top < 0) result.scrollIntoView({ behavior: stillness.matches ? "auto" : "smooth", block: "start" });
+}
+
 function choose(name) {
   shown.villager = name;
   $("#search").value = "";
   draw();
-  if (matchMedia("(max-width: 1100px)").matches) $("#result").scrollIntoView({ behavior: stillness.matches ? "auto" : "smooth", block: "start" });
+  toTop();
 }
 
 function listVillagers() {
@@ -143,36 +150,57 @@ function listVillagers() {
     ...shown.data.villagers.map(({ name, station }) =>
       button(name, h("img", { src: station ? pictureOf("workstations", station) : portraitOf(name), alt: "" }), [...shown.changed.values()].length > 0 && shown.data.changes.some((c) => c.who === name) && h("i", { class: "dot", title: "Changed in this version" })),
     ),
-    ...(shown.data.changes ? [button(CHANGES, icon("activity"), h("span", { class: "count" }, String(shown.data.changes.length)))] : []),
+    ...(shown.data.changes ? [button(CHANGES, icon("activity"), shown.data.changes.length > 0 && h("span", { class: "count" }, h("i", { class: "dot" }), String(shown.data.changes.length)))] : []),
   );
 }
 
+// An experiment is a second set of trades for a release, so it is a switch and not a version of its own.
+const releaseOf = (edition, version) => (version.experiment ? edition.versions.find((v) => v.file === version.base) : version);
+const experimentOf = (edition, release) => edition.versions.find((v) => v.experiment && v.base === release.file);
+
+function listOptions(edition, release) {
+  const experiment = experimentOf(edition, release);
+  const on = shown.version === experiment;
+  $("#options").replaceChildren(
+    ...(experiment
+      ? [
+          h(
+            "label",
+            { class: "switch" },
+            h("input", { type: "checkbox", role: "switch", checked: on, onchange: (e) => open(edition, e.target.checked ? experiment : release, shown.villager).then(() => $("#options input")?.focus({ preventScroll: true })) }),
+            h("span", {}, h("b", {}, experiment.experiment), `An experiment in ${span(experiment)} that you can turn on when you create a world.`),
+          ),
+          on && h("button", { type: "button", class: "button button-plain", onclick: () => choose(CHANGES) }, "See what it changes"),
+        ].filter(Boolean)
+      : []),
+  );
+}
+
+const lastSeen = new Map();
+let asked = 0;
+
 async function open(edition, version, villager) {
   const file = `${version.file}.json`;
+  const turn = ++asked;
   if (!loaded.has(file)) loaded.set(file, get(file));
   const data = await loaded.get(file);
+  if (turn !== asked) return; // Something else was chosen while this one loaded.
   const changed = new Map((data.changes ?? []).filter((c) => c.now).map((c) => [JSON.stringify(c.now), c]));
   const names = [...data.villagers.map((v) => v.name), ...(data.changes ? [CHANGES] : [])];
   Object.assign(shown, { edition, version, data, changed, villager: names.find((n) => slug(n) === slug(villager ?? "")) ?? names[0] });
   for (const b of $("#editions").children) b.setAttribute("aria-pressed", b.dataset.id === edition.id);
-  $("#versions").replaceChildren(
-    ...edition.versions.map((v, i) =>
-      h(
-        "button",
-        { type: "button", "aria-pressed": v === version, "data-experiment": Boolean(v.experiment), onclick: () => open(edition, v, shown.villager) },
-        h("b", {}, label(v)),
-        h("small", {}, v.experiment ? `in ${span(v)}` : i === 0 ? "Latest" : plural(v.trades, "trade")),
-      ),
-    ),
-  );
-  const strip = $("#versions");
-  const chosen = strip.querySelector('[aria-pressed="true"]');
-  strip.scrollTo({ left: chosen.offsetLeft - strip.offsetLeft - (strip.clientWidth - chosen.clientWidth) / 2 });
+  const release = releaseOf(edition, version);
+  lastSeen.set(edition, version);
+  showVersion(edition, release);
+  listOptions(edition, release);
   listVillagers();
   draw();
 }
 
 const latest = (edition) => edition.versions.find((v) => !v.experiment);
+
+// Trade Rebalance stays on from one version to the next where both have it.
+const showVersion = versionPicker($("#versions"), (release) => open(shown.edition, (shown.version.experiment && experimentOf(shown.edition, release)) || release, shown.villager));
 
 function fromAddress() {
   const [id, version, villager] = decodeURIComponent(location.hash.slice(1)).split("/");
@@ -180,8 +208,11 @@ function fromAddress() {
   return open(edition, edition.versions.find((v) => v.file === `${edition.id}-${version}`) ?? latest(edition), villager);
 }
 
-$("#editions").append(...editions.map((e) => h("button", { type: "button", "data-id": e.id, onclick: () => open(e, latest(e), shown.villager) }, e.name)));
-$(".search").prepend(icon("search"));
-$("#search").addEventListener("input", draw);
+$("#editions").append(...editions.map((e) => h("button", { type: "button", "data-id": e.id, onclick: () => open(e, lastSeen.get(e) ?? latest(e), shown.villager) }, e.name)));
+$("#find").prepend(icon("search"));
+$("#search").addEventListener("input", () => {
+  draw();
+  if ($("#result").getBoundingClientRect().top < 0) toTop();
+});
 addEventListener("hashchange", fromAddress);
 await fromAddress();
