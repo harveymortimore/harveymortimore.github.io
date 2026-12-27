@@ -1,6 +1,6 @@
 // Builds projects/minecraft-trades/data from the games' own files. See README.md.
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import * as bedrock from "./bedrock.mjs";
 import * as java from "./java.mjs";
@@ -35,12 +35,14 @@ const WORKSTATIONS = {
   Leatherworker: "Cauldron", Librarian: "Lectern", Mason: "Stonecutter", Shepherd: "Loom", Toolsmith: "Smithing table", Weaponsmith: "Grindstone",
 };
 
+const KEEP = /(villager_trade|trade_set|tags\/enchantment)\//;
+
 /* Each reader returns [{ name, trades: { Farmer: [{ name, needs, groups }] } }], oldest first. */
 function readJava() {
   const releases = git(from.mcmeta, "tag", "--sort=v:refname").split("\n").filter((t) => /^\d+\.\d+(\.\d+)?-data-json$/.test(t));
   const read = (ref, extra) => {
-    const base = Object.entries({ ...readAll(from.mcmeta, ref, "data/minecraft", /(villager_trade|trade_set)\//) }).filter(([n]) => !n.startsWith("datapacks/"));
-    const more = extra ? Object.entries(readAll(from.mcmeta, ref, "data/minecraft/datapacks/trade_rebalance/data/minecraft", /(villager_trade|trade_set)\//)) : [];
+    const base = Object.entries({ ...readAll(from.mcmeta, ref, "data/minecraft", KEEP) }).filter(([n]) => !n.startsWith("datapacks/"));
+    const more = extra ? Object.entries(readAll(from.mcmeta, ref, "data/minecraft/datapacks/trade_rebalance/data/minecraft", KEEP)) : [];
     const files = Object.fromEntries([...base, ...more].map(([name, text]) => [name.replace(/\.json$/, ""), JSON.parse(text)]));
     return Object.fromEntries(
       [...Object.keys(WORKSTATIONS), "Wandering trader"].map((name) => {
@@ -91,19 +93,22 @@ function readBedrock() {
 /* Versions whose trades are the same share one entry. */
 function ranges(snapshots) {
   const kept = [];
-  for (const { name, source, trades } of snapshots) {
+  for (const { name, to = name, source, trades } of snapshots) {
     const clean = Object.fromEntries(Object.entries(trades).map(([who, tiers]) => [who, tidy(tiers)]));
     const last = kept.at(-1);
-    if (last && JSON.stringify(last.trades) === JSON.stringify(clean)) last.to = name;
-    else kept.push({ from: name, to: name, source, trades: clean });
+    if (last && JSON.stringify(last.trades) === JSON.stringify(clean)) last.to = to;
+    else kept.push({ from: name, to, source, trades: clean });
   }
   return kept;
 }
 
 const javaNew = readJava();
 const bedrockAll = readBedrock();
-const old = existsSync(`${here}java-old`) ? readdirSync(`${here}java-old`).sort((a, b) => a.localeCompare(b, "en", { numeric: true })).map((f) => JSON.parse(readFileSync(`${here}java-old/${f}`, "utf8"))) : [];
-const isOld = (v) => v.era !== "levels";
+const newer = (a, b) => a.localeCompare(b, "en", { numeric: true });
+const older = readdirSync(`${here}java-old`).map((f) => JSON.parse(readFileSync(`${here}java-old/${f}`, "utf8"))).sort((a, b) => newer(a.name, b.name));
+const old = older.filter((v) => !v.experiment);
+const latest = javaNew.all.at(-1).name;
+const experiments = [...older.filter((v) => v.experiment), { name: latest, source: "mcmeta", trades: javaNew.rebalance }];
 
 const editions = [
   {
@@ -112,8 +117,8 @@ const editions = [
     versions: [
       ...ranges(old.filter((v) => v.era === "flat")).map((v) => ({ ...v, era: "flat" })),
       ...ranges(old.filter((v) => v.era === "tiers")).map((v) => ({ ...v, era: "tiers" })),
-      ...ranges([...old.filter((v) => !isOld(v)), ...javaNew.all]).map((v) => ({ ...v, era: "levels" })),
-      { from: javaNew.all.at(-1).name, to: javaNew.all.at(-1).name, experiment: "Trade Rebalance", source: "mcmeta", era: "levels", ...ranges([{ trades: javaNew.rebalance }])[0].trades && { trades: ranges([{ trades: javaNew.rebalance }])[0].trades } },
+      ...ranges([...old.filter((v) => v.era === "levels"), ...javaNew.all]).map((v) => ({ ...v, era: "levels" })),
+      ...ranges(experiments).map((v) => ({ ...v, era: "levels", experiment: "Trade Rebalance" })),
     ],
   },
   {
@@ -129,28 +134,30 @@ const editions = [
 mkdirSync(out, { recursive: true });
 for (const file of readdirSync(out)) if (file.endsWith(".json")) rmSync(`${out}/${file}`);
 const items = new Set(["emerald"]);
-const index = editions.map(({ id, name, versions }) => ({
-  id,
-  name,
-  versions: versions
-    .map((v, i) => {
-      const file = `${id}-${v.from}${v.experiment ? "-experiment" : ""}`;
-      const before = v.experiment ? versions[i - 1] : versions[i - 1]?.era === v.era ? versions[i - 1] : undefined;
-      let total = 0;
-      for (const tiers of Object.values(v.trades))
-        for (const tier of tiers)
-          for (const group of tier.groups)
-            for (const t of group.trades) {
-              total += t.of ?? 1;
-              for (const s of [...t.want, t.give]) (s.options ?? [s]).forEach((o) => items.add(o.item));
-            }
-      const villagers = Object.entries(v.trades).map(([who, tiers]) => ({ name: who, station: v.era === "levels" ? WORKSTATIONS[who] : undefined, tiers }));
-      writeFileSync(`${out}/${file}.json`, JSON.stringify({ villagers, changes: before ? compare(before.trades, v.trades) : undefined }));
-      return { file, from: v.from, to: i === versions.length - 1 || versions[i + 1].experiment ? undefined : v.to, experiment: v.experiment, era: v.era, source: v.source, trades: total };
-    })
-    .reverse()
-    .sort((a, b) => (a.to ? 2 : a.experiment ? 1 : 0) - (b.to ? 2 : b.experiment ? 1 : 0)),
-}));
+const index = editions.map(({ id, name, versions }) => {
+  const normal = versions.filter((v) => !v.experiment);
+  // An experiment is compared with the release it came with, a release with the one before it.
+  const baseOf = (v) => (v.experiment ? normal.findLast((n) => newer(n.from, v.from) <= 0) : normal[normal.indexOf(v) - 1]);
+  const fileOf = (v) => `${id}-${v.from}${v.experiment ? "-experiment" : ""}`;
+  const entries = versions.map((v) => {
+    const base = baseOf(v);
+    const before = base?.era === v.era ? base : undefined;
+    let total = 0;
+    for (const tiers of Object.values(v.trades))
+      for (const tier of tiers)
+        for (const group of tier.groups)
+          for (const t of group.trades) {
+            total += t.of ?? 1;
+            for (const s of [...t.want, t.give]) (s.options ?? [s]).forEach((o) => items.add(o.item));
+          }
+    const villagers = Object.entries(v.trades).map(([who, tiers]) => ({ name: who, station: v.era === "levels" ? WORKSTATIONS[who] : undefined, tiers }));
+    writeFileSync(`${out}/${fileOf(v)}.json`, JSON.stringify({ villagers, changes: before ? compare(before.trades, v.trades) : undefined }));
+    return { file: fileOf(v), base: before && fileOf(before), from: v.from, to: v === normal.at(-1) ? undefined : v.to, experiment: v.experiment, era: v.era, source: v.source, trades: total };
+  });
+  // Newest first, with each experiment just after its release.
+  const order = (e) => (e.experiment ? entries.findIndex((x) => x.file === e.base) - 0.5 : entries.indexOf(e));
+  return { id, name, versions: entries.toSorted((a, b) => order(b) - order(a) || newer(b.from, a.from)) };
+});
 writeFileSync(`${out}/versions.json`, JSON.stringify(index, null, 1));
 writeFileSync(`${out}/items.json`, JSON.stringify(Object.fromEntries([...items].sort().map((i) => [i, itemName(i)])), null, 0));
 console.log(index.map((e) => `${e.name}\n${e.versions.map((v) => `  ${v.from} to ${v.to ?? "now"} ${v.experiment ?? ""} ${v.trades} trades`).join("\n")}`).join("\n"), `\n${items.size} items`);

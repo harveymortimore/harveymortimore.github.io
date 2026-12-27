@@ -38,7 +38,7 @@ export const projects = [
     summary: "Every villager trade in Java and Bedrock, version by version.",
     about: [
       "Villagers in Minecraft trade according to their profession, which is set by the workstation they stand at. They unlock better trades as they level up from novice to master.",
-      "Mojang has no trading API, so a script reads the trades out of the game’s own files, merges the versions that match, and works out what changed between the ones that don’t.",
+      "Mojang has no trading API, so a script reads the trades out of the game’s own files, merges the versions that match, and works out what changed between the ones that don’t. It goes back to Java 1.3.1, the first release with trading, and Bedrock 1.0.6.",
     ],
     built: "Mojang has no trading API. A script reads the trades out of the game’s own files instead, merges the versions that match, and works out what changed between the rest.",
     tags: ["Data extraction", "Node.js", "Version history", "Search"],

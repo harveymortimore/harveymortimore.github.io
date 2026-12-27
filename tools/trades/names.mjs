@@ -14,3 +14,9 @@ export function itemName(id) {
   if (id.endsWith("_banner_pattern")) return `${words(id.replace("_banner_pattern", ""))} Banner Pattern`;
   return lang[`item.minecraft.${id}`] ?? lang[`block.minecraft.${id}`] ?? words(id);
 }
+
+const ENCHANTMENTS = { binding_curse: "Curse of Binding", vanishing_curse: "Curse of Vanishing", sweeping: "Sweeping Edge" };
+export const enchantmentName = (id) => {
+  const name = id.replace(/^(minecraft:|enchantment\.minecraft\.)/, "");
+  return ENCHANTMENTS[name] ?? words(name);
+};

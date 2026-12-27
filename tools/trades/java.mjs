@@ -1,4 +1,6 @@
 // Reads villager trades out of Java Edition's own data files (26.1 and later).
+import { enchantmentName } from "./names.mjs";
+
 const short = (id) => id.replace(/^#?minecraft:/, "");
 // Before 26.3 every explorer map was the same item with a different name.
 const MAPS = {
@@ -25,7 +27,7 @@ export function table(files, profession) {
   const sets = profession === "wandering_trader" ? ["buying", "uncommon", "common"] : [1, 2, 3, 4, 5].map((n) => `level_${n}`);
   return sets.map((set, i) => {
     const { amount, trades } = files[`trade_set/${profession}/${set}`];
-    const list = (typeof trades === "string" ? tag(trades) : trades.map(short)).map((id) => trade(files[`villager_trade/${id}`]));
+    const list = (typeof trades === "string" ? tag(trades) : trades.map(short)).map((id) => trade(files[`villager_trade/${id}`], files));
     return { needs: profession === "wandering_trader" ? undefined : [0, 10, 70, 150, 250][i], groups: [{ pick: range(amount), trades: list }] };
   });
 }
@@ -35,7 +37,7 @@ function stack({ id, count, components }) {
   return { item: potion === "minecraft:water" ? "water_bottle" : short(id), count: range(count) };
 }
 
-function trade(raw) {
+function trade(raw, files) {
   const want = [stack(raw.wants)];
   if (raw.additional_wants) want.push(stack(raw.additional_wants));
   want.sort((a, b) => (b.item === "emerald") - (a.item === "emerald"));
@@ -52,9 +54,14 @@ function trade(raw) {
         // 2 + 3 x level, plus up to 5 + 10 x level, doubled for treasure. The most it can ask is a full stack.
         give.enchanted = true;
         want[0].count = [want[0].count + 5, 64];
+        if (!f.options.startsWith("#")) {
+          // Silk Touch and Mending, which only have one level.
+          give.enchanted = [[enchantmentName(f.options), 1]];
+          want[0].count = short(f.options) === "mending" ? [10, 38] : [5, 19];
+        } else if (f.options.includes("trades/")) give.books = files[`tags/enchantment/${short(f.options)}`].values.map(enchantmentName);
         break;
       case "set_enchantments":
-        give.enchanted = Object.entries(f.enchantments).map(([id, level]) => [title(short(id).replaceAll("_", " ")), level]);
+        give.enchanted = Object.entries(f.enchantments).map(([id, level]) => [enchantmentName(id), level]);
         break;
       case "set_potion":
         give.item = `potion_of_${short(f.id)}`;

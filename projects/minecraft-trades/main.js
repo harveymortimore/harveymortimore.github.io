@@ -17,9 +17,12 @@ const NOTES = {
 const loaded = new Map();
 const shown = { edition: null, version: null, villager: null, data: null, changed: new Map() };
 
-const label = ({ from, to, experiment }) => experiment ?? (to === from ? from : to ? `${from} to ${to}` : from);
+const span = ({ from, to }) => (to && to !== from ? `${from} to ${to}` : from);
+const label = (version) => version.experiment ?? span(version);
 const slug = (name) => name.toLowerCase().replaceAll(" ", "-");
 const pictureOf = (folder, name) => `${folder}/${name.toLowerCase().replaceAll(" ", "_")}.png`;
+// Before 1.8 villagers wore different clothes.
+const portraitOf = (name) => pictureOf(shown.version.era === "flat" ? "villagers/old" : "villagers", name);
 
 /* ---------- One villager ---------- */
 
@@ -30,20 +33,21 @@ function heading(villager) {
   return h(
     "header",
     { class: "villager" },
-    h("div", { class: "stage", "aria-hidden": true }, h("img", { class: "portrait", src: pictureOf("villagers", name), alt: "" }), station && h("img", { class: "station", src: pictureOf("workstations", station), alt: "" })),
-    h("div", {}, h("h2", {}, name), h("p", {}, about), h("p", { class: "quiet" }, `${plural(total, "possible trade")} in ${shown.edition.name} ${label(shown.version)}`)),
+    h("div", { class: "stage", "aria-hidden": true }, h("img", { class: "portrait", src: portraitOf(name), alt: "" }), station && h("img", { class: "station", src: pictureOf("workstations", station), alt: "" })),
+    h("div", {}, h("h2", {}, name), h("p", {}, about), h("p", { class: "quiet" }, `${plural(total, "possible trade")} in ${shown.edition.name} ${span(shown.version)}${shown.version.experiment ? " with Trade Rebalance on" : ""}`)),
   );
 }
 
 function offer(group) {
-  if (group.chance) return "";
+  if (group.chance) return "Each trade has its own odds of coming up. New offers are added one at a time from those that do.";
+  if (group.trades.some((t) => t.biomes)) return `Offers up to ${group.pick} of these. Some only come from villagers in certain homes.`;
   if (group.pick >= group.from) return ["Always on offer", "Both are on offer"][group.from - 1] ?? `All ${group.from} are on offer`;
   return `Offers ${group.pick} of these ${group.from} at random`;
 }
 
 // Everything that is certain to be on offer goes in one list.
 function offers(groups) {
-  const certain = groups.filter((g) => g.pick >= g.from && !g.chance);
+  const certain = groups.filter((g) => g.pick >= g.from && !g.chance && !g.trades.some((t) => t.biomes));
   if (certain.length < 2) return groups;
   const count = certain.reduce((n, g) => n + g.from, 0);
   return [{ pick: count, from: count, trades: certain.flatMap((g) => g.trades) }, ...groups.filter((g) => !certain.includes(g))];
@@ -58,7 +62,7 @@ function section(tier, i) {
     h("h3", {}, h("i", { class: "gem", "data-level": tier.name }), tier.name, h("span", { class: "quiet" }, tierNote(tier, shown.version.era))),
     offers(tier.groups).map((group) => [
       h("p", { class: "offer" }, offer(group)),
-      h("ul", { class: "trades" }, group.trades.map((t, n) => trade(t, { place: n, change: shown.changed.get(JSON.stringify({ tier: tier.name, ...t })), since: shown.version.from }))),
+      h("ul", { class: "trades" }, group.trades.map((t, n) => trade(t, { place: n, change: shown.changed.get(JSON.stringify({ tier: tier.name, ...t })), since: shown.version.experiment ? `with ${label(shown.version)}` : `in ${shown.version.from}` }))),
     ]),
   );
 }
@@ -78,13 +82,14 @@ function showSearch(term) {
       "section",
       { class: "level" },
       h("h3", {}, title, h("span", { class: "quiet" }, plural(found.length, "trade"))),
-      h("ul", { class: "trades" }, found.map((x, n) => trade(x.trade, { place: n, who: x.who, tier: x.tier, choose: () => choose(x.who) }))),
+      h("ul", { class: "trades" }, found.map((x, n) => trade(x.trade, { place: n, who: x.who, tier: shown.version.era === "flat" ? undefined : x.tier, choose: () => choose(x.who) }))),
     );
   const sells = all.filter((x) => has(x.trade.give));
   const buys = all.filter((x) => x.trade.want.some(has));
+  const where = `${shown.edition.name} ${span(shown.version)}`;
   $("#result").replaceChildren(
     ...[
-      h("h2", { class: "found" }, sells.length + buys.length ? `Trades with “${term}”` : `Nobody trades “${term}” in ${shown.edition.name} ${label(shown.version)}`),
+      h("h2", { class: "found" }, sells.length + buys.length ? `Trades with “${term}”` : `Nobody trades “${term}” in ${where}`),
       list("You get it from", sells),
       list("You can sell it to", buys),
     ].filter(Boolean),
@@ -96,14 +101,14 @@ function showSearch(term) {
 function showChanges() {
   const { changes } = shown.data;
   const people = Map.groupBy(changes, (c) => c.who);
-  const real = shown.edition.versions.filter((v) => !v.experiment);
-  const before = shown.version.experiment ? real[0] : real[real.indexOf(shown.version) + 1];
+  const before = shown.edition.versions.find((v) => v.file === shown.version.base);
+  const tierOf = (t) => (shown.version.era === "flat" ? undefined : t.tier);
   const row = ({ was, now }, n) =>
     h(
       "li",
       { class: "change", style: { "--n": Math.min(n, 12) } },
       h("span", { class: "kind", "data-kind": was && now ? "changed" : now ? "new" : "gone" }, was && now ? "Changed" : now ? "New" : "Removed"),
-      h("ul", {}, was && trade(was, { tier: was.tier, old: true }), now && trade(now, { tier: now.tier })),
+      h("ul", {}, was && trade(was, { tier: tierOf(was), old: true }), now && trade(now, { tier: tierOf(now) })),
     );
   $("#result").replaceChildren(
     h("h2", { class: "found" }, shown.version.experiment ? `What ${label(shown.version)} changes` : `What changed in ${shown.edition.name} ${shown.version.from}`),
@@ -136,7 +141,7 @@ function listVillagers() {
     h("li", {}, h("button", { type: "button", "data-name": name, onclick: () => choose(name) }, picture, h("span", {}, name), extra));
   $("#villagers").replaceChildren(
     ...shown.data.villagers.map(({ name, station }) =>
-      button(name, h("img", { src: station ? pictureOf("workstations", station) : pictureOf("villagers", name), alt: "" }), [...shown.changed.values()].length > 0 && shown.data.changes.some((c) => c.who === name) && h("i", { class: "dot", title: "Changed in this version" })),
+      button(name, h("img", { src: station ? pictureOf("workstations", station) : portraitOf(name), alt: "" }), [...shown.changed.values()].length > 0 && shown.data.changes.some((c) => c.who === name) && h("i", { class: "dot", title: "Changed in this version" })),
     ),
     ...(shown.data.changes ? [button(CHANGES, icon("activity"), h("span", { class: "count" }, String(shown.data.changes.length)))] : []),
   );
@@ -156,7 +161,7 @@ async function open(edition, version, villager) {
         "button",
         { type: "button", "aria-pressed": v === version, "data-experiment": Boolean(v.experiment), onclick: () => open(edition, v, shown.villager) },
         h("b", {}, label(v)),
-        h("small", {}, v.experiment ? "Experiment" : i === 0 ? "Latest" : plural(v.trades, "trade")),
+        h("small", {}, v.experiment ? `in ${span(v)}` : i === 0 ? "Latest" : plural(v.trades, "trade")),
       ),
     ),
   );

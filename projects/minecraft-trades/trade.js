@@ -68,7 +68,8 @@ function notes({ want, give, biomes }) {
   if (Array.isArray(give.enchanted) && typeof give.enchanted[0] === "number") {
     list.push(`Enchanted at level ${give.enchanted[0]} to ${give.enchanted[1]}. ${Array.isArray(want[0].count) ? "The higher the level, the more it costs." : ""}`);
   } else if (give.enchanted === true) {
-    list.push(give.item === "enchanted_book" ? "A random enchantment. The price goes up with its level, and treasure enchantments cost double." : "Randomly enchanted.");
+    const which = give.books ? `${give.books.join(", ").replace(/, ([^,]*)$/, " or $1")}.` : "A random enchantment.";
+    list.push(give.item === "enchanted_book" ? `${which} The price goes up with its level${give.flatPrice ? "." : ", and treasure enchantments cost double."}` : "Randomly enchanted.");
   } else if (Array.isArray(give.enchanted)) {
     list.push(`Comes with ${give.enchanted.map(([name, level]) => `${name}${level > 1 ? ` ${["", "I", "II", "III", "IV", "V"][level]}` : ""}`).join(", ")}.`);
   }
@@ -89,8 +90,8 @@ export function trade(t, { place = 0, who, tier, choose, change, since, old } = 
   return h(
     "li",
     { class: "trade", "data-old": Boolean(old), style: { "--n": Math.min(place, 12) } },
-    (who || tier) && h("p", { class: "who" }, who && h("button", { type: "button", onclick: choose }, who), who ? `, ${tier.toLowerCase()}` : tier),
-    change && h("span", { class: "kind", "data-kind": change.was ? "changed" : "new" }, change.was ? `Changed in ${since}` : `New in ${since}`),
+    (who || tier) && h("p", { class: "who" }, who && h("button", { type: "button", onclick: choose }, who), who && tier ? `, ${tier.toLowerCase()}` : tier),
+    change && h("span", { class: "kind", "data-kind": change.was ? "changed" : "new" }, change.was ? `Changed ${since}` : `New ${since}`),
     h("div", { class: "deal" }, h("div", { class: "wants" }, t.want.map(stack)), arrow(), stack(t.give)),
     notes(t),
     h(
