@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Harvey Mortimore</title>
-  <meta name="description" content="Web tools for games, maths and puzzles by Harvey Mortimore.">
+  <title>Harvey Mortimore | Portfolio</title>
+  <meta name="description" content="The portfolio of Harvey Mortimore: interactive web tools for games, maths and puzzles, each one live in your browser.">
   <script src="./assets/js/theme.js"></script>
   <link rel="stylesheet" href="./assets/css/tokens.css">
   <link rel="stylesheet" href="./assets/css/base.css">
@@ -17,11 +17,26 @@
 <div class="side"><header id="sidebar"></header></div>
 <main class="main"><div class="page">
 <header class="intro">
-  <h1>Tools for games, maths and puzzles</h1>
-  <p>I’m Harvey Mortimore. These are small web tools I’ve built, and each one opens straight in your browser.</p>
+  <h1 class="visually-hidden">Harvey Mortimore</h1>
+  <canvas id="signature" aria-hidden="true"></canvas>
+  <p class="lead">I make interactive web tools for games, maths and puzzles. Each one here runs live in your browser, so you can use it as well as read about it.</p>
+  <div class="intro-links" id="links"></div>
 </header>
-<ul id="projects" aria-label="Projects"></ul>
-<section class="contact" id="contact" hidden><h2>About me</h2></section>
+
+<section aria-labelledby="work-title">
+  <h2 class="part" id="work-title">Projects</h2>
+  <ul id="projects"></ul>
+</section>
+
+<section aria-labelledby="skills-title">
+  <h2 class="part" id="skills-title">Skills behind them</h2>
+  <dl id="skills"></dl>
+</section>
+
+<section aria-labelledby="about-title" id="about-me">
+  <h2 class="part" id="about-title">About and contact</h2>
+  <div class="contact" id="contact"></div>
+</section>
 </div></main>
 </div>
 <script type="module" src="./assets/js/shell.js"></script>
