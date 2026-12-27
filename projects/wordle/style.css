@@ -29,6 +29,7 @@ button.tile:focus-visible, .key:focus-visible { outline-color: var(--ink); }
 
 .game-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 #enter { flex: 1; }
+.game-actions .button { padding-inline: 14px; white-space: nowrap; }
 .keyboard { margin-top: 20px; }
 .keys { display: flex; justify-content: center; gap: 5px; margin-top: 6px; }
 .key {

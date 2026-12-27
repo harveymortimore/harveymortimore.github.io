@@ -1,6 +1,6 @@
 """Draws every traded item onto one sheet, projects/minecraft-trades/data/items.webp.
 
-A picture in projects/minecraft-trades/items is used where there is one. The
+A picture in the pictures folder is used where there is one. The
 rest come from the game's own textures. Run it after build.mjs:
 
     python3 pictures.py <folder holding the game's assets/minecraft>
@@ -180,7 +180,7 @@ def fit(image):
 items = json.loads((PROJECT / "data" / "items.json").read_text())
 sheet = Image.new("RGBA", (ACROSS * CELL, -(-len(items) // ACROSS) * CELL))
 for place, (item, name) in enumerate(items.items()):
-    own = PROJECT / "items" / f"{name.lower().replace(' ', '_')}.png"
+    own = HERE / "pictures" / f"{name.lower().replace(' ', '_')}.png"
     sheet.paste(fit(Image.open(own) if own.exists() else draw(item)), (place % ACROSS * CELL, place // ACROSS * CELL))
 sheet.save(PROJECT / "data" / "items.webp", quality=85, method=6)
 print(len(items), "pictures", sheet.size)

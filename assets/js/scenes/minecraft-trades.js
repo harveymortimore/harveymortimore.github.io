@@ -1,19 +1,17 @@
 // Trades sliding past on two belts, drawn as the game's own inventory slots.
-const ITEMS = new URL("../../../projects/minecraft-trades/items/", import.meta.url);
 const TRADES = [
   ["wheat", 20, "emerald", 1], ["emerald", 1, "bread", 6], ["emerald", 13, "compass", 1], ["rotten_flesh", 32, "emerald", 1],
   ["emerald", 5, "ender_pearl", 1], ["diamond", 1, "emerald", 1], ["emerald", 3, "golden_carrot", 3], ["emerald", 1, "arrow", 16],
   ["book", 4, "emerald", 1], ["emerald", 36, "bell", 1], ["pumpkin", 6, "emerald", 1], ["emerald", 1, "bookshelf", 1],
 ];
-const pictures = new Map();
-function picture(name) {
-  if (!pictures.has(name)) {
-    const image = new Image();
-    image.src = new URL(`${name}.png`, ITEMS);
-    pictures.set(name, image);
-  }
-  return pictures.get(name);
-}
+
+// The guide's own sheet of item pictures: 20 across, in the order of items.json.
+const DATA = new URL("../../../projects/minecraft-trades/data/", import.meta.url);
+const ACROSS = 20;
+const CELL = 64;
+const sheet = new Image();
+sheet.src = new URL("items.webp", DATA);
+const [order] = await Promise.all([fetch(new URL("items.json", DATA)).then((r) => r.json()).then(Object.keys), sheet.decode()]);
 
 export default function trades({ w, h }) {
   const rows = h > 200 ? 3 : 2;
@@ -32,13 +30,10 @@ export default function trades({ w, h }) {
     ctx.fillStyle = "rgba(255, 255, 255, 0.28)";
     ctx.fillRect(x, y + slot - edge, slot, edge);
     ctx.fillRect(x + slot - edge, y, edge, slot);
-    const image = picture(name);
-    if (image.complete && image.naturalWidth) {
-      const size = slot * 0.66;
-      const scale = Math.min(size / image.naturalWidth, size / image.naturalHeight);
-      const [iw, ih] = [image.naturalWidth * scale, image.naturalHeight * scale];
-      ctx.drawImage(image, x + (slot - iw) / 2, y + (slot - ih) / 2, iw, ih);
-    }
+    const place = order.indexOf(name);
+    const size = slot * 0.66;
+    const inset = (slot - size) / 2;
+    ctx.drawImage(sheet, (place % ACROSS) * CELL, Math.floor(place / ACROSS) * CELL, CELL, CELL, x + inset, y + inset, size, size);
     if (count > 1) {
       ctx.font = `700 ${Math.round(slot * 0.3)}px Geist, sans-serif`;
       ctx.textAlign = "right";
