@@ -46,3 +46,11 @@
 .field { display: grid; gap: 2px; }
 .field-top { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; }
 .field-top output { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.switch { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; color: var(--muted); cursor: pointer; }
+.switch b { display: block; color: var(--ink); font-weight: 600; }
+.switch input { appearance: none; flex: none; width: 42px; height: 24px; margin: 1px 0 0; border-radius: 12px; background: var(--line-strong); cursor: pointer; transition: background 0.2s; }
+.switch input::before { content: ""; display: block; width: 18px; height: 18px; margin: 3px; border-radius: 50%; background: #fff; transition: translate 0.2s; }
+.switch input:checked { background: var(--field); }
+.switch input:checked::before { translate: 18px 0; }
+.switch input:disabled { opacity: 0.5; cursor: default; }

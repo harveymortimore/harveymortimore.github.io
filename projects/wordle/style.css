@@ -85,13 +85,7 @@ button.tile:focus-visible, .key:focus-visible { outline-color: var(--ink); }
 .spread li { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 8px; align-items: center; }
 .spread i { width: max(26px, var(--share)); padding: 1px 8px; border-radius: 3px; background: var(--panel); font-style: normal; font-weight: 600; text-align: end; transition: width 0.5s; }
 .spread li[data-now="true"] i { background: #3d7a40; color: #fff; }
-.switch { display: flex; gap: 12px; align-items: flex-start; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); cursor: pointer; }
-.switch b { display: block; color: var(--ink); font-weight: 600; }
-.switch input { appearance: none; flex: none; width: 42px; height: 24px; margin: 1px 0 0; border-radius: 12px; background: var(--line-strong); cursor: pointer; transition: background 0.2s; }
-.switch input::before { content: ""; display: block; width: 18px; height: 18px; margin: 3px; border-radius: 50%; background: #fff; transition: translate 0.2s; }
-.switch input:checked { background: var(--field); }
-.switch input:checked::before { translate: 18px 0; }
-.switch input:disabled { opacity: 0.5; cursor: default; }
+.switch { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
 
 @media (max-width: 1080px) {
   .game { grid-template-columns: minmax(0, 1fr); gap: 32px; }

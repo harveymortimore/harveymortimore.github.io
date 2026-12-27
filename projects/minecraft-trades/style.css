@@ -1,27 +1,55 @@
-.bar { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; }
-.editions { display: flex; padding: 3px; border: 1px solid var(--line-strong); border-radius: var(--radius-small); }
+/* The toolbar stays in reach while the trades scroll under it. */
+.bar { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 12px; margin-bottom: 20px; padding-block: 12px; background: var(--bg); }
+.bar::after { content: ""; position: absolute; inset: 100% 0 auto; height: 12px; background: linear-gradient(var(--bg), transparent); pointer-events: none; }
+.editions, .stepper { display: flex; padding: 3px; border: 1px solid var(--line-strong); border-radius: var(--radius-small); }
 .editions button { min-height: 36px; padding: 0 18px; border: 0; border-radius: 4px; background: none; font-weight: 600; font-size: 15px; }
 .editions button:hover { background: var(--panel); }
 .editions button[aria-pressed="true"] { background: var(--field); color: #fff; }
 
-.versions { display: flex; gap: 6px; margin: 12px 0 28px; padding: 4px 4px 12px; margin-inline: -4px; overflow-x: auto; scrollbar-width: thin; }
-.versions button { flex: none; display: grid; gap: 1px; min-height: 52px; padding: 7px 14px; border: 1px solid var(--line); border-radius: var(--radius-small); background: var(--raised); text-align: start; transition: border-color 0.15s, translate 0.15s; }
-.versions button:hover { border-color: var(--accent); translate: 0 -2px; }
-.versions b { font-size: 15px; font-weight: 650; white-space: nowrap; }
-.versions small { color: var(--muted); font-size: 13px; }
-.versions button[aria-pressed="true"] { border-color: var(--field); background: var(--field); color: #fff; }
-.versions button[aria-pressed="true"] small { color: rgb(255 255 255 / 0.86); }
-.versions [data-experiment="true"] { border-style: dashed; border-color: var(--line-strong); }
+.picker { position: relative; scroll-margin-top: 12px; }
+.stepper { gap: 3px; }
+.stepper button { min-height: 36px; border: 0; border-radius: 4px; background: none; }
+.stepper button:hover:not(:disabled) { background: var(--panel); }
+.stepper .step { display: grid; place-items: center; width: 36px; padding: 0; }
+.stepper .step:disabled { color: var(--line-strong); }
+.stepper .step svg { rotate: 90deg; }
+.stepper .step:last-child svg { rotate: -90deg; }
+.stepper .open { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 206px; padding: 0 10px 0 12px; font-size: 15px; }
+.stepper .open svg { flex: none; transition: rotate 0.2s; }
+.stepper .open[aria-expanded="true"] { background: var(--field); color: #fff; }
+.stepper .open[aria-expanded="true"]:hover { background: var(--field); }
+.stepper .open[aria-expanded="true"] svg { rotate: 180deg; }
+.current { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
+.current b { font-weight: 650; }
+.current small { font-size: 13px; }
+
+.versions { position: absolute; top: calc(100% + 8px); left: 0; z-index: 1; width: min(660px, calc(100vw - 64px)); max-height: calc(100dvh - 88px); overflow-y: auto; padding: 16px; scroll-margin: 12px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--raised); box-shadow: 0 16px 40px rgb(0 0 0 / 0.2); animation: drop 0.18s ease-out; }
+@keyframes drop { from { opacity: 0; translate: 0 -8px; } }
+.versions .hint { margin-top: 8px; color: var(--muted); font-size: 14px; }
+.versions section { margin-top: 14px; }
+.versions h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; margin-bottom: 8px; font-size: 15px; }
+.versions .quiet { font-size: 14px; }
+.versions ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+.versions li button { display: grid; gap: 1px; width: 100%; min-height: 50px; padding: 6px 12px; border: 1px solid var(--line); border-radius: var(--radius-small); background: var(--bg); text-align: start; transition: border-color 0.15s, translate 0.15s; }
+.versions li button:hover { border-color: var(--accent); translate: 0 -2px; }
+.versions li b { font-size: 15px; font-weight: 650; white-space: nowrap; }
+.versions li small { color: var(--muted); font-size: 13px; }
+.versions li button[data-best="true"] { border-color: var(--accent); background: var(--tint); }
+.versions li button[aria-pressed="true"] { border-color: var(--field); background: var(--field); color: #fff; }
+.versions li button[aria-pressed="true"] small { color: rgb(255 255 255 / 0.86); }
+
+#options { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 28px; padding: 12px 16px; border: 1px dashed var(--line-strong); border-radius: var(--radius-small); }
+#options:empty { display: none; }
 
 .guide { display: grid; grid-template-columns: 208px minmax(0, 1fr); gap: 32px; align-items: start; }
-#villagers { position: sticky; top: 20px; display: grid; gap: 1px; }
-#villagers button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 42px; padding: 4px 12px; border: 0; border-radius: var(--radius-small); background: none; text-align: start; font-size: 15px; font-weight: 500; }
+#villagers { position: sticky; top: 80px; display: grid; gap: 1px; }
+#villagers button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 42px; padding: 4px 12px; border: 0; border-radius: var(--radius-small); background: none; text-align: start; font-size: 15px; font-weight: 500; }
 #villagers button:hover { background: var(--panel); }
 #villagers button:hover img { animation: hop 0.45s; }
 #villagers button[aria-pressed="true"] { background: var(--field); color: #fff; }
 #villagers img, #villagers svg { flex: none; width: 26px; height: 26px; object-fit: contain; image-rendering: pixelated; }
 #villagers .dot { width: 7px; height: 7px; margin-inline-start: auto; border-radius: 50%; background: #2dbf5f; }
-#villagers .count { margin-inline-start: auto; font-size: 13px; font-variant-numeric: tabular-nums; }
+#villagers .count { display: flex; align-items: center; gap: 5px; margin-inline-start: auto; font-size: 13px; font-variant-numeric: tabular-nums; }
 #villagers li:last-child:has(svg) { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
 @keyframes hop { 40% { translate: 0 -5px; } 70% { translate: 0 1px; } }
 
@@ -99,16 +127,41 @@
 .trade[data-old="true"] { border-style: dashed; background: none; }
 .trade[data-old="true"] .slot { filter: grayscale(0.7); }
 
+#result { scroll-margin-top: 80px; }
+
+/* With less room to the right, the panel lines up with the whole toolbar and not its own button. */
+@media (min-width: 681px) and (max-width: 1200px) {
+  .picker { position: static; }
+  .versions { top: calc(100% - 4px); }
+}
+@media (max-height: 780px) and (min-width: 1101px) {
+  #villagers button { min-height: 36px; padding-block: 2px; }
+}
 @media (max-width: 1100px) {
   .guide { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   #villagers { position: static; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 6px; }
   #villagers button { height: 100%; border: 1px solid var(--line); }
   #villagers li:last-child:has(svg) { margin: 0; padding: 0; border: 0; }
-  #result { scroll-margin-top: 84px; }
+  /* The list sits above the trades here, so it would push what was found off the screen. */
+  .guide[data-searching="true"] #villagers { display: none; }
+}
+/* On a small screen the site's own bar holds the top, and the toolbar takes too much room to follow. */
+@media (max-width: 900px) {
+  .bar { position: relative; padding-block: 0; }
+  .bar::after { display: none; }
+  .picker { scroll-margin-top: 72px; }
+  .versions { top: calc(100% + 8px); max-height: none; }
 }
 @media (max-width: 680px) {
   .bar { grid-template-columns: minmax(0, 1fr); }
   .editions button { flex: 1; min-height: 40px; }
+  .stepper button { min-height: 40px; }
+  .stepper .step { width: 48px; }
+  .versions { width: 100%; padding: 12px; }
+  .versions ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .versions li button { display: flex; align-items: center; gap: 8px; min-height: 44px; padding-inline: 10px; }
+  .versions li b { font-size: 14px; }
+  .versions li small:not(.latest) { display: none; }
   #villagers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #villagers button { padding-inline: 8px; gap: 8px; }
   .villager { grid-template-columns: 128px minmax(0, 1fr); gap: 16px; }
