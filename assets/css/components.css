@@ -4,7 +4,7 @@
 
 .button {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 18px;
-  border: 1px solid transparent; border-radius: var(--radius-small); background: var(--field); color: #fff;
+  border: 1px solid transparent; border-radius: var(--radius-small); background: var(--field); color: var(--on-field, #fff);
   font-weight: 550; font-size: 15px; text-decoration: none; transition: background 0.15s, border-color 0.15s;
 }
 .button:hover:not(:disabled) { background: color-mix(in srgb, var(--field) 86%, #000); }

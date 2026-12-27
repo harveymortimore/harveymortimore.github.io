@@ -4,6 +4,7 @@ import { h, $ } from "./dom.js";
 import { icon } from "./icons.js";
 import { projects, projectUrl } from "./projects.js";
 import { profile } from "./profile.js";
+import { play, sceneFor } from "./scenes/play.js";
 
 const { root = "./", project: current } = document.body.dataset;
 
@@ -103,16 +104,23 @@ function projectHeading() {
     },
   }, "How it works", icon("down", 16));
 
+  const picture = h("canvas", { class: "heading-scene", "aria-hidden": "true" });
   $("#heading").append(
     h(
       "div",
-      { class: "heading-row" },
-      h("span", { class: "chip chip-large" }, icon(p.icon, 26)),
-      h("div", { class: "heading-text" }, h("h1", {}, p.name), h("p", {}, p.summary)),
-      button,
+      { class: "heading-band" },
+      picture,
+      h(
+        "div",
+        { class: "heading-text" },
+        h("h1", {}, p.name),
+        h("p", {}, p.summary),
+        h("div", { class: "heading-actions" }, button),
+      ),
     ),
     about,
   );
+  sceneFor(p.id).then((scene) => scene && play(picture, scene));
 }
 
 sidebar();

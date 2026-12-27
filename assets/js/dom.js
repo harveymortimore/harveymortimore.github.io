@@ -21,6 +21,9 @@ export const $ = (selector, from = document) => from.querySelector(selector);
 
 export const plural = (n, one, many = `${one}s`) => `${n.toLocaleString("en-GB")} ${n === 1 ? one : many}`;
 
+// stillness.matches is true for people who have asked their device for less motion.
+export const stillness = matchMedia("(prefers-reduced-motion: reduce)");
+
 // Turns a row of buttons marked role="tab" into working tabs, with arrow keys.
 export function tabs(list) {
   const all = [...list.querySelectorAll('[role="tab"]')];
@@ -41,4 +44,5 @@ export function tabs(list) {
     });
   });
   select(all[0]);
+  return (id) => select(document.getElementById(id));
 }

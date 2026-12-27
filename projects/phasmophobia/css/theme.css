@@ -1,0 +1,72 @@
+/* The toolkit's own look, laid over the site's: near black, orange and blue,
+   with a field of dots behind it. */
+@font-face { font-family: "Space Grotesk"; src: url("../fonts/space-grotesk.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "Work Sans"; src: url("../fonts/work-sans.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("../fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+
+body[data-project] {
+  --bg: light-dark(#e2e8f0, #0a0b0c);
+  --panel: light-dark(#eef2f7, #101214);
+  --raised: light-dark(#ffffff, #15181c);
+  --line: light-dark(#c3ccd8, #262b32);
+  --line-strong: light-dark(#748091, #5d6671);
+  --ink: light-dark(#0f172a, #e6e6e4);
+  --muted: light-dark(#475569, #a0a6ae);
+  --field: light-dark(#b93d09, #ff8c00);
+  --on-field: light-dark(#ffffff, #14100a);
+  --accent: light-dark(#b93d09, #ff9a1f);
+  --blue: light-dark(#2b66b5, #6cabf2);
+  --tint: color-mix(in srgb, var(--accent) 13%, var(--bg));
+
+  --possible: light-dark(#075f47, #22dc9c);
+  --dismissed: light-dark(#8a3c0b, #ffa133);
+  --impossible: light-dark(#a3163f, #fb6f87);
+
+  --headline: "Space Grotesk", var(--font);
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+.main {
+  font-family: "Work Sans", var(--font);
+  background-image: radial-gradient(color-mix(in srgb, var(--ink) 16%, transparent) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+}
+.main :is(h1, h2, h3), .main .button, .main [role="tab"] { font-family: var(--headline); letter-spacing: 0; }
+.main h1 { font-weight: 700; }
+.main h2 { font-size: 24px; font-weight: 700; }
+
+.heading-band { min-height: 232px; background: #060807; box-shadow: inset 0 0 0 1px #1d2320, inset 0 0 90px rgb(0 0 0 / 0.8); }
+.heading-band::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(rgb(0 0 0 / 0.22) 0 1px, transparent 1px 3px);
+}
+.heading-scene { width: 100%; mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.16) 26%, #000 58%); }
+.heading-text { z-index: 1; }
+.heading-text h1 { color: #ff8c00; font-size: 34px; }
+
+.tabs [role="tab"] { display: inline-flex; align-items: center; gap: 9px; }
+.tabs [aria-selected="true"] svg { animation: tab-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes tab-in { from { transform: scale(0.4) rotate(-30deg); } }
+
+[role="tabpanel"] { animation: panel-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes panel-in { from { opacity: 0; transform: translateY(10px); } }
+.is-revealed .page { animation: revealed 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes revealed { from { opacity: 0; transform: scale(1.03); filter: blur(6px); } }
+
+.module { border: 1px solid var(--line); border-radius: 6px; background: var(--raised); overflow: hidden; }
+.module-head { display: flex; align-items: center; gap: 10px; padding: 12px 18px; border-bottom: 1px solid var(--line); background: var(--panel); font-weight: 700; }
+.module-head::before { content: ""; width: 7px; height: 7px; background: var(--blue); }
+.module-body { padding: 18px; }
+.module table { margin: 0; }
+.module th, .module td { padding: 11px 18px; border-bottom: 1px solid var(--line); text-align: end; }
+.module th:first-child { text-align: start; }
+.module tbody th { color: var(--ink); }
+.module td { font-family: var(--mono); font-weight: 600; }
+.module tbody tr:last-child > * { border-bottom: 0; }
+.module strong, dd strong, .trait strong { color: var(--accent); font-weight: 600; }
+
+@media (max-width: 760px) {
+  .heading-band { min-height: 0; }
+  .heading-text h1 { font-size: 28px; }
+  .heading-scene { height: 170px; mask-image: none; }
+  .tabs { margin-inline: -20px; padding-inline: 12px; }
+}
