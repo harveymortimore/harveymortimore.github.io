@@ -60,10 +60,10 @@ $("#skills").append(
 
 const contacts = () => [
   profile.email && h("a", { class: "button", href: `mailto:${profile.email}` }, icon("mail", 18), "Email me"),
-  profile.cv && h("a", { class: "button button-plain", href: profile.cv }, icon("file", 18), "Download CV"),
+  profile.cv && h("a", { class: "button button-plain", href: profile.cv }, icon("file", 18), "View CV"),
   ...profile.links.map((l) => h("a", { class: "button button-plain", href: l.url }, icon(l.icon, 18), l.label)),
 ].filter(Boolean);
 
 $("#links").append(...contacts());
-if (profile.about) $("#contact").append(h("p", {}, profile.about));
+$("#contact").append(...profile.about.map((text) => h("p", {}, text)));
 $("#contact").append(h("div", { class: "intro-links" }, contacts()));

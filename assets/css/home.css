@@ -36,6 +36,7 @@
 .skill-links .chip { width: 24px; height: 24px; }
 
 .contact p { max-width: 62ch; font-size: 18px; }
+.contact p + p { margin-top: 14px; }
 .contact .intro-links:first-child { margin-top: 0; }
 
 @media (max-width: 1080px) {
