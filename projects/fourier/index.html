@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fourier visualisation | Harvey Mortimore</title>
+  <meta name="description" content="See how rotating circles add up to a square wave.">
+  <script src="../../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/shell.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-root="../../" data-project="fourier">
+<div class="layout">
+<div class="side"><header id="sidebar"></header></div>
+<main class="main"><div class="page">
+<header class="heading" id="heading"></header>
+<div class="stage">
+  <canvas id="drawing" role="img" aria-label="A chain of rotating circles whose tip draws a wave"></canvas>
+  <div class="controls">
+    <div class="field">
+      <div class="field-top"><label for="count">Number of circles</label><output id="count-value" for="count">5</output></div>
+      <input class="range" id="count" type="range" min="1" max="50" value="5">
+    </div>
+    <div class="field">
+      <div class="field-top"><label for="speed">Speed</label><output id="speed-value" for="speed">1×</output></div>
+      <input class="range" id="speed" type="range" min="0.5" max="5" step="0.5" value="1.5">
+    </div>
+    <button type="button" class="button" id="toggle">Pause</button>
+  </div>
+</div>
+</div></main>
+</div>
+<script type="module" src="../../assets/js/shell.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

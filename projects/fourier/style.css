@@ -1,0 +1,7 @@
+.stage { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); }
+#drawing { width: 100%; height: clamp(260px, 54vh, 560px); }
+.controls { display: grid; grid-template-columns: 1fr 1fr auto; align-items: center; gap: 12px 36px; padding: 16px 24px; border-top: 1px solid var(--line); background: var(--panel); }
+#toggle { min-width: 112px; }
+@media (max-width: 700px) {
+  .controls { grid-template-columns: minmax(0, 1fr); padding: 16px 20px 20px; }
+}

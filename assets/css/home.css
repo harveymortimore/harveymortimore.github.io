@@ -1,0 +1,56 @@
+.intro { margin-bottom: 64px; }
+#signature { width: calc(100% + 24px); max-width: 860px; aspect-ratio: 8943 / 1200; margin: 4px 0 0 -12px; color: var(--ink); }
+.lead { max-width: 58ch; margin-top: 12px; font-size: 20px; line-height: 1.5; }
+.intro-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+
+.part { margin-bottom: 20px; font-size: 26px; font-weight: 650; }
+.page > section { margin-top: 64px; }
+
+#projects { display: grid; gap: 20px; }
+.study { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); border: 1px solid var(--line); border-radius: 14px; background: var(--raised); overflow: hidden; transition: border-color 0.2s, box-shadow 0.2s; }
+.study:hover { border-color: var(--accent); box-shadow: 0 10px 30px rgb(0 0 0 / 0.09); }
+.study-scene { position: relative; min-height: 340px; background: linear-gradient(120deg, var(--field), color-mix(in srgb, var(--field) 66%, #000)); overflow: hidden; }
+/* The toolkit has a dark look of its own. */
+.study[data-project="phasmophobia"] .study-scene { background: radial-gradient(circle at 70% 40%, #252a33, #101215 75%); }
+.study-scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; transition: scale 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.study:hover canvas { scale: 1.035; }
+.study-text { display: flex; flex-direction: column; padding: 28px 30px 26px; }
+.study h3 { font-size: 24px; font-weight: 650; letter-spacing: -0.01em; }
+.study h3 a { text-decoration: none; }
+.study h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.study-summary { margin-top: 4px; font-size: 17px; font-weight: 500; }
+.study-summary + p { margin-top: 12px; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 22px; }
+.tags li { padding: 4px 10px; border-radius: 5px; background: var(--tint); color: var(--accent); font-size: 14px; font-weight: 500; }
+.study-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+.study .button:first-child svg { transition: translate 0.2s; }
+.study .button:first-child:hover svg { translate: 4px 0; }
+
+.skill { display: grid; grid-template-columns: 250px minmax(0, 1fr) 236px; gap: 6px 28px; padding: 18px 0; border-top: 1px solid var(--line); }
+.skill:last-child { border-bottom: 1px solid var(--line); }
+.skill dt { font-size: 17px; font-weight: 600; }
+.skill dd { margin: 0; color: var(--muted); }
+.skill-links { display: grid; gap: 8px; align-content: start; }
+.skill-links a { display: flex; align-items: center; gap: 10px; color: var(--ink); font-size: 15px; font-weight: 500; text-decoration: none; }
+.skill-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.skill-links .chip { width: 24px; height: 24px; }
+
+.contact p { max-width: 62ch; font-size: 18px; }
+.contact p + p { margin-top: 14px; }
+.contact .intro-links:first-child { margin-top: 0; }
+
+@media (max-width: 1080px) {
+  .study { grid-template-columns: minmax(0, 1fr); }
+  .study-scene { min-height: 240px; }
+  .skill { grid-template-columns: minmax(0, 1fr) 236px; }
+  .skill dt { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .intro { margin-bottom: 48px; }
+  #signature { aspect-ratio: 5290 / 2200; }
+  .lead { font-size: 18px; }
+  .study-scene { min-height: 190px; }
+  .study-text { padding: 22px 20px 20px; }
+  .skill { grid-template-columns: minmax(0, 1fr); }
+  .skill-links { margin-top: 6px; }
+}

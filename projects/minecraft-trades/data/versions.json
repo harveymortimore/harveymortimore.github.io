@@ -1,0 +1,417 @@
+[
+ {
+  "id": "java",
+  "name": "Java",
+  "versions": [
+   {
+    "file": "java-26.4",
+    "base": "java-26.3",
+    "from": "26.4",
+    "era": "levels",
+    "source": "mcmeta",
+    "trades": 399
+   },
+   {
+    "file": "java-26.4.1-experiment",
+    "base": "java-26.4",
+    "from": "26.4.1",
+    "to": "26.4.1",
+    "experiment": "Trade Rebalance",
+    "era": "levels",
+    "source": "mcmeta",
+    "trades": 460
+   },
+   {
+    "file": "java-26.3",
+    "base": "java-26.2",
+    "from": "26.3",
+    "to": "26.3",
+    "era": "levels",
+    "source": "mcmeta",
+    "trades": 397
+   },
+   {
+    "file": "java-26.2",
+    "base": "java-26.1",
+    "from": "26.2",
+    "to": "26.2",
+    "era": "levels",
+    "source": "mcmeta",
+    "trades": 394
+   },
+   {
+    "file": "java-26.1",
+    "base": "java-1.21.5",
+    "from": "26.1",
+    "to": "26.1.2",
+    "era": "levels",
+    "source": "mcmeta",
+    "trades": 393
+   },
+   {
+    "file": "java-1.21.5",
+    "base": "java-1.21.4",
+    "from": "1.21.5",
+    "to": "1.21.11",
+    "era": "levels",
+    "source": "jar",
+    "trades": 395
+   },
+   {
+    "file": "java-1.21.5-experiment",
+    "base": "java-1.21.5",
+    "from": "1.21.5",
+    "to": "1.21.11",
+    "experiment": "Trade Rebalance",
+    "era": "levels",
+    "source": "jar",
+    "trades": 456
+   },
+   {
+    "file": "java-1.21.4",
+    "base": "java-1.20.5",
+    "from": "1.21.4",
+    "to": "1.21.4",
+    "era": "levels",
+    "source": "jar",
+    "trades": 369
+   },
+   {
+    "file": "java-1.21.4-experiment",
+    "base": "java-1.21.4",
+    "from": "1.21.4",
+    "to": "1.21.4",
+    "experiment": "Trade Rebalance",
+    "era": "levels",
+    "source": "jar",
+    "trades": 455
+   },
+   {
+    "file": "java-1.20.5",
+    "base": "java-1.20",
+    "from": "1.20.5",
+    "to": "1.21.3",
+    "era": "levels",
+    "source": "jar",
+    "trades": 365
+   },
+   {
+    "file": "java-1.20.5-experiment",
+    "base": "java-1.20.5",
+    "from": "1.20.5",
+    "to": "1.21.3",
+    "experiment": "Trade Rebalance",
+    "era": "levels",
+    "source": "jar",
+    "trades": 451
+   },
+   {
+    "file": "java-1.20",
+    "base": "java-1.19",
+    "from": "1.20",
+    "to": "1.20.4",
+    "era": "levels",
+    "source": "jar",
+    "trades": 364
+   },
+   {
+    "file": "java-1.20.2-experiment",
+    "base": "java-1.20",
+    "from": "1.20.2",
+    "to": "1.20.4",
+    "experiment": "Trade Rebalance",
+    "era": "levels",
+    "source": "jar",
+    "trades": 450
+   },
+   {
+    "file": "java-1.19",
+    "base": "java-1.17",
+    "from": "1.19",
+    "to": "1.19.4",
+    "era": "levels",
+    "source": "jar",
+    "trades": 363
+   },
+   {
+    "file": "java-1.17",
+    "base": "java-1.15",
+    "from": "1.17",
+    "to": "1.18.2",
+    "era": "levels",
+    "source": "jar",
+    "trades": 362
+   },
+   {
+    "file": "java-1.15",
+    "base": "java-1.14.4",
+    "from": "1.15",
+    "to": "1.16.5",
+    "era": "levels",
+    "source": "jar",
+    "trades": 357
+   },
+   {
+    "file": "java-1.14.4",
+    "base": "java-1.14.1",
+    "from": "1.14.4",
+    "to": "1.14.4",
+    "era": "levels",
+    "source": "jar",
+    "trades": 357
+   },
+   {
+    "file": "java-1.14.1",
+    "base": "java-1.14",
+    "from": "1.14.1",
+    "to": "1.14.3",
+    "era": "levels",
+    "source": "jar",
+    "trades": 357
+   },
+   {
+    "file": "java-1.14",
+    "from": "1.14",
+    "to": "1.14",
+    "era": "levels",
+    "source": "jar",
+    "trades": 357
+   },
+   {
+    "file": "java-1.13",
+    "base": "java-1.11",
+    "from": "1.13",
+    "to": "1.13.2",
+    "era": "tiers",
+    "source": "jar",
+    "trades": 92
+   },
+   {
+    "file": "java-1.11",
+    "base": "java-1.9",
+    "from": "1.11",
+    "to": "1.12.2",
+    "era": "tiers",
+    "source": "jar",
+    "trades": 91
+   },
+   {
+    "file": "java-1.9",
+    "base": "java-1.8",
+    "from": "1.9",
+    "to": "1.10.2",
+    "era": "tiers",
+    "source": "jar",
+    "trades": 86
+   },
+   {
+    "file": "java-1.8",
+    "from": "1.8",
+    "to": "1.8.9",
+    "era": "tiers",
+    "source": "jar",
+    "trades": 86
+   },
+   {
+    "file": "java-1.4.6",
+    "base": "java-1.4.2",
+    "from": "1.4.6",
+    "to": "1.7.10",
+    "era": "flat",
+    "source": "jar",
+    "trades": 74
+   },
+   {
+    "file": "java-1.4.2",
+    "base": "java-1.3.1",
+    "from": "1.4.2",
+    "to": "1.4.5",
+    "era": "flat",
+    "source": "jar",
+    "trades": 73
+   },
+   {
+    "file": "java-1.3.1",
+    "from": "1.3.1",
+    "to": "1.3.2",
+    "era": "flat",
+    "source": "jar",
+    "trades": 73
+   }
+  ]
+ },
+ {
+  "id": "bedrock",
+  "name": "Bedrock",
+  "versions": [
+   {
+    "file": "bedrock-26.70",
+    "base": "bedrock-26.50",
+    "from": "26.70",
+    "era": "levels",
+    "source": "samples",
+    "trades": 284
+   },
+   {
+    "file": "bedrock-26.50",
+    "base": "bedrock-26.30",
+    "from": "26.50",
+    "to": "26.60",
+    "era": "levels",
+    "source": "samples",
+    "trades": 282
+   },
+   {
+    "file": "bedrock-26.30",
+    "base": "bedrock-26.10",
+    "from": "26.30",
+    "to": "26.40",
+    "era": "levels",
+    "source": "samples",
+    "trades": 279
+   },
+   {
+    "file": "bedrock-26.10",
+    "base": "bedrock-1.21.70",
+    "from": "26.10",
+    "to": "26.20",
+    "era": "levels",
+    "source": "samples",
+    "trades": 278
+   },
+   {
+    "file": "bedrock-1.21.70",
+    "base": "bedrock-1.21.50",
+    "from": "1.21.70",
+    "to": "26.0",
+    "era": "levels",
+    "source": "samples",
+    "trades": 273
+   },
+   {
+    "file": "bedrock-1.21.50",
+    "base": "bedrock-1.21.30",
+    "from": "1.21.50",
+    "to": "1.21.60",
+    "era": "levels",
+    "source": "samples",
+    "trades": 202
+   },
+   {
+    "file": "bedrock-1.21.30",
+    "base": "bedrock-1.21.0",
+    "from": "1.21.30",
+    "to": "1.21.40",
+    "era": "levels",
+    "source": "samples",
+    "trades": 201
+   },
+   {
+    "file": "bedrock-1.21.0",
+    "base": "bedrock-1.20.40",
+    "from": "1.21.0",
+    "to": "1.21.20",
+    "era": "levels",
+    "source": "samples",
+    "trades": 201
+   },
+   {
+    "file": "bedrock-1.20.40",
+    "base": "bedrock-1.20.30",
+    "from": "1.20.40",
+    "to": "1.20.80",
+    "era": "levels",
+    "source": "samples",
+    "trades": 200
+   },
+   {
+    "file": "bedrock-1.20.30",
+    "base": "bedrock-1.19.70",
+    "from": "1.20.30",
+    "to": "1.20.30",
+    "era": "levels",
+    "source": "samples",
+    "trades": 200
+   },
+   {
+    "file": "bedrock-1.19.70",
+    "base": "bedrock-1.19.0",
+    "from": "1.19.70",
+    "to": "1.20.10",
+    "era": "levels",
+    "source": "samples",
+    "trades": 200
+   },
+   {
+    "file": "bedrock-1.19.0",
+    "base": "bedrock-1.18.30",
+    "from": "1.19.0",
+    "to": "1.19.60",
+    "era": "levels",
+    "source": "packs",
+    "trades": 201
+   },
+   {
+    "file": "bedrock-1.18.30",
+    "base": "bedrock-1.18.10",
+    "from": "1.18.30",
+    "to": "1.18.31",
+    "era": "levels",
+    "source": "packs",
+    "trades": 201
+   },
+   {
+    "file": "bedrock-1.18.10",
+    "base": "bedrock-1.17.0",
+    "from": "1.18.10",
+    "to": "1.18.10",
+    "era": "levels",
+    "source": "packs",
+    "trades": 201
+   },
+   {
+    "file": "bedrock-1.17.0",
+    "base": "bedrock-1.16.100",
+    "from": "1.17.0",
+    "to": "1.18.1",
+    "era": "levels",
+    "source": "packs",
+    "trades": 191
+   },
+   {
+    "file": "bedrock-1.16.100",
+    "base": "bedrock-1.13.0",
+    "from": "1.16.100",
+    "to": "1.16.220",
+    "era": "levels",
+    "source": "packs",
+    "trades": 187
+   },
+   {
+    "file": "bedrock-1.13.0",
+    "base": "bedrock-1.11",
+    "from": "1.13.0",
+    "to": "1.16.20",
+    "era": "levels",
+    "source": "packs",
+    "trades": 299
+   },
+   {
+    "file": "bedrock-1.11",
+    "from": "1.11",
+    "to": "1.12.1",
+    "era": "levels",
+    "source": "first",
+    "trades": 298
+   },
+   {
+    "file": "bedrock-1.0.6",
+    "from": "1.0.6",
+    "to": "1.10",
+    "era": "tiers",
+    "source": "packs",
+    "trades": 102
+   }
+  ]
+ }
+]

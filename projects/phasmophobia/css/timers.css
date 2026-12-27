@@ -1,0 +1,49 @@
+.timers-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 20px; }
+.timers-top h2 { flex: 1; min-width: 240px; }
+.timers { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.timers-side { display: grid; gap: 24px; }
+.timer { --state: var(--possible); display: flex; flex-direction: column; transition: box-shadow 0.4s; }
+.timer[data-level="warn"] { --state: var(--dismissed); }
+.timer[data-level="danger"] { --state: var(--impossible); box-shadow: 0 0 0 1px var(--state), 0 0 44px color-mix(in srgb, var(--state) 22%, transparent); }
+.timer .module-head::before { background: var(--state); border-radius: 50%; }
+.timer[data-running="true"] .module-head::before { animation: live 1s infinite; }
+@keyframes live { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--state) 30%, transparent); } }
+
+.dial {
+  position: relative; display: grid; place-items: center; padding: 34px 20px;
+  background: linear-gradient(color-mix(in srgb, var(--ink) 6%, transparent) 1px, transparent 1px) 0 0 / 22px 22px, linear-gradient(90deg, color-mix(in srgb, var(--ink) 6%, transparent) 1px, transparent 1px) 0 0 / 22px 22px;
+}
+.dial svg { width: min(100%, 390px); overflow: visible; }
+.dial circle { fill: none; }
+.dial .dial-track { stroke: var(--line); stroke-width: 9; }
+.dial .dial-fill { stroke: var(--state); stroke-width: 9; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--progress, 0)); transform: rotate(-90deg); transform-origin: center; filter: drop-shadow(0 0 7px var(--state)); transition: stroke 0.4s; }
+.timer:not([data-level]) .dial-fill, .timer[data-level=""] .dial-fill { opacity: 0; }
+.dial-marks path { stroke: var(--ink); stroke-width: 3; }
+.dial-hand { transform: rotate(calc(var(--progress, 0) * 360deg)); transform-origin: center; }
+.dial .dial-hand circle { fill: var(--raised); stroke: var(--state); stroke-width: 4; }
+.dial-label { position: absolute; font: 500 14px/1.3 var(--mono); color: var(--muted); text-align: center; }
+.dial-label b { display: block; color: var(--ink); font-weight: 600; }
+.dial-label[data-at="180"] { top: 12px; left: calc(50% + 14px); text-align: start; }
+.dial-label[data-at="90"] { bottom: 12px; }
+.dial-label[data-at="60"] { right: 14px; bottom: 21%; text-align: end; }
+.dial .time { position: absolute; font-size: clamp(34px, 3.7vw, 52px); }
+.time { font: 700 40px/1.1 var(--mono); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.timer[data-level="danger"] .time { color: var(--state); }
+.status { min-height: 1.5em; font-weight: 600; color: var(--state); }
+.timer[data-level=""] .status { color: var(--muted); }
+.timer[data-level="danger"][data-running="true"] .status { animation: alarm 1s infinite; }
+@keyframes alarm { 50% { opacity: 0.55; } }
+#incense .status { padding: 14px; border-top: 1px solid var(--line); text-align: center; font-size: 18px; }
+.bar-timer { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px 20px; padding: 18px; }
+.bar { grid-column: 1 / -1; height: 10px; border-radius: 3px; overflow: hidden; background: var(--line); }
+.bar i { display: block; height: 100%; background: var(--state); transform: scaleX(var(--progress, 0)); transform-origin: left; }
+.module-actions { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+.module-actions button { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 52px; border: 0; background: none; font: 700 16px/1 var(--headline); transition: background 0.15s; }
+.module-actions button + button { border-inline-start: 1px solid var(--line); }
+.module-actions button:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.module-actions button:focus-visible { outline-offset: -3px; }
+.module-actions .start { color: var(--possible); }
+.cursed > * { background: color-mix(in srgb, var(--impossible) 11%, transparent); }
+.cursed td { color: var(--impossible); }
+@media (max-width: 1080px) { .timers { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .dial { padding: 54px 20px 62px; } .dial-label[data-at="60"] { right: 8px; bottom: 9%; } .module th, .module td { padding-inline: 12px; } }
